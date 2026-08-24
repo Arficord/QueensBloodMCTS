@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f993d63207ddc04d8904037266be867, type: 3}
+  m_Name: CardData_006_Toxirat
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  title: Toxirat
+  cardSprite: {fileID: 21300000, guid: 679c58f6ad5861242aa8caf94bded994, type: 3}
+  faction: {fileID: 11400000, guid: 56b5770b549c2d44bbe8912ad43e24c4, type: 2}
+  cardLogic:
+    rid: 774969253086101600
+  references:
+    version: 2
+    RefIds:
+    - rid: 774969253086101600
+      type: {class: CardLogic_Unit, ns: , asm: Assembly-CSharp}
+      data:
+        requiredOccupation: 2
+        power: 2
+        occupationZone:
+          width: 5
+          height: 5
+          flatMap: 00000000000000000000000000000000000101000000000000
+        abilities:
+        - rid: 774969317448482924
+    - rid: 774969317448482924
+      type: {class: UnitCardAbility_NeighborsPowerChange, ns: , asm: Assembly-CSharp}
+      data:
+        revertOnDeath: 0
+        affectAllies: 1
+        affectEnemies: 1
+        powerChange: 3
+        influenceZone:
+          width: 5
+          height: 5
+          flatMap: 00000000000000000000000000010000000000000000000000

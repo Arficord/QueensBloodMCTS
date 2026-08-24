@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf296192b5ea3e43847f715755d4608, type: 3}
+  m_Name: Deck_FF7R_StartingDeck
+  m_EditorClassIdentifier: Assembly-CSharp::DeckData
+  title: FF7R Starting Deck
+  cards:
+  - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
+  - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
+  - {fileID: 11400000, guid: f30a509c824cb124ba2103b4c9c50857, type: 2}
+  - {fileID: 11400000, guid: f30a509c824cb124ba2103b4c9c50857, type: 2}
+  - {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
+  - {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
+  - {fileID: 11400000, guid: 613672370d18172489a945c0175be64a, type: 2}
+  - {fileID: 11400000, guid: 613672370d18172489a945c0175be64a, type: 2}
+  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
+  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
+  - {fileID: 11400000, guid: f99803106bf03b746b1951473b2f5afe, type: 2}
+  - {fileID: 11400000, guid: f99803106bf03b746b1951473b2f5afe, type: 2}
+  - {fileID: 11400000, guid: 4e90871d40045f74bbf1709096b48419, type: 2}
+  - {fileID: 11400000, guid: 4e90871d40045f74bbf1709096b48419, type: 2}
+  - {fileID: 11400000, guid: c703b3167ed9e0849aed3ff220cebffc, type: 2}
