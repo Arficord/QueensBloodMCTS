@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LineCellVisual
   cardVisual: {fileID: 2439750212877246755}
+  meshRenderer: {fileID: 3539353803588557495}
 --- !u!1 &5213590123011648086
 GameObject:
   m_ObjectHideFlags: 0

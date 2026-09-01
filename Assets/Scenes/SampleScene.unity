@@ -783,8 +783,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Test
   boardVisual: {fileID: 1476378652}
-  testCard: {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
-  placePosition: {x: 1, y: 1}
+  testCard:
+  - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
+  - {fileID: 11400000, guid: 0bd8541fc90dc614085fc4f477298e98, type: 2}
+  - {fileID: 11400000, guid: 35548c657ded89947adc6394b330951d, type: 2}
+  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
+  - {fileID: 11400000, guid: f30a509c824cb124ba2103b4c9c50857, type: 2}
+  - {fileID: 11400000, guid: c242f71e310d1c64f80856260afeee82, type: 2}
+  - {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
+  - {fileID: 11400000, guid: 613672370d18172489a945c0175be64a, type: 2}
+  - {fileID: 11400000, guid: f99803106bf03b746b1951473b2f5afe, type: 2}
+  - {fileID: 11400000, guid: 4e90871d40045f74bbf1709096b48419, type: 2}
+  - {fileID: 11400000, guid: 1cdcc8e8ce3cb864b8423edc20f38849, type: 2}
+  - {fileID: 11400000, guid: dbd242468610eb04b8a4665392e0b796, type: 2}
+  - {fileID: 11400000, guid: cbf56ac81abeccc478ba694b103eba70, type: 2}
+  - {fileID: 11400000, guid: bd1b3b0fe2e1fa840963b8052a3c9815, type: 2}
+  - {fileID: 11400000, guid: 02caf7095f569144f899e6a1d330b840, type: 2}
+  - {fileID: 11400000, guid: 32229c3fa85aaf7469e320e3cdb6504f, type: 2}
+  - {fileID: 11400000, guid: c1c27fabf6e44e5409896c568ff95b9a, type: 2}
+  - {fileID: 11400000, guid: 4b4af790c6ffe774eab94f4e3419a5ae, type: 2}
+  - {fileID: 11400000, guid: 2d7ccd05dcf98f94f8fe8a3e1cb33675, type: 2}
+  - {fileID: 11400000, guid: 6ae916e769f85f74e94d5f8a38cf7467, type: 2}
+  - {fileID: 11400000, guid: 93cad842503edd74ebb6ae71d566f419, type: 2}
+  - {fileID: 11400000, guid: ad37b239f6cb25a4e8f9d5251db190b1, type: 2}
+  - {fileID: 11400000, guid: 513af6668bea4c14d8f7f847dd7622e7, type: 2}
+  - {fileID: 11400000, guid: 12d705a4591bfbb4db63f8e6bbb43485, type: 2}
+  - {fileID: 11400000, guid: baf11dc5856f5764c8bfcf19e4176a58, type: 2}
+  - {fileID: 11400000, guid: ccb406405e7bf9b4a8dfeda95273a533, type: 2}
+  - {fileID: 11400000, guid: 8078bf729dffdbf4eb47d1718cd12be7, type: 2}
+  - {fileID: 11400000, guid: 0cfa5a8d43d8c4446b5f5744d263aed1, type: 2}
+  - {fileID: 11400000, guid: b64aae2c6011caf4685cd676d36e841d, type: 2}
+  - {fileID: 11400000, guid: dc2eb20e0f1b19c41bba0373aff7e169, type: 2}
+  - {fileID: 11400000, guid: c703b3167ed9e0849aed3ff220cebffc, type: 2}
 --- !u!4 &1578618431
 Transform:
   m_ObjectHideFlags: 0

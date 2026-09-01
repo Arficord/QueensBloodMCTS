@@ -1,19 +1,33 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Test : MonoBehaviour
 {
     [SerializeField] private BoardVisual boardVisual;
-    [SerializeField] private CardData testCard;
-    [SerializeField] private Vector2Int placePosition;
+    [SerializeField] private List<CardData> testCard = new List<CardData>();
 
     private void Awake()
     {
+        var player0 = new CardPlayer("Player 0", Color.blue);
+        var player1 = new CardPlayer("Player 1", Color.red);
+
         var boardState = new BoardState(3, 5);
 
-        var card = new Card(testCard);
-        boardState.PlaceCard(card, placePosition.x, placePosition.y);
-        boardState.PlaceCard(card, 0, 2);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 0);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 1, 1);
+
+        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 0);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 1);
+        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 3, 1);
 
         boardVisual.DisplayState(boardState);
+    }
+
+    private CardData GetRandomCardData()
+    {
+        var cardData = testCard[Random.Range(0, testCard.Count)];
+        return cardData;
     }
 }
