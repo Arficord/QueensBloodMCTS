@@ -14,7 +14,10 @@ public class Test : MonoBehaviour
 
         var boardState = new BoardState(3, 5);
 
-        boardState.PlaceCard(new Card(specificTestCard, player0), 1, 1);
+        //boardState.PlaceCard(new Card(specificTestCard, player0), 0, 0);
+        boardState.PlaceCard(new Card(specificTestCard, player0), 2, 0);
+        //boardState.PlaceCard(new Card(specificTestCard, player0), 2, 1);
+
         //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
         //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
         //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 1, 1);

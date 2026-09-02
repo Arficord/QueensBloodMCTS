@@ -28,5 +28,5 @@ MonoBehaviour:
         occupationZone:
           width: 3
           height: 3
-          flatMap: 000100010001000100
+          flatMap: 000000000001010101
         abilities: []

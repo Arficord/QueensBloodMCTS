@@ -19,9 +19,6 @@ public class BoardInfluenceZone : ISerializationCallbackReceiver
     public int Width => width;
     public int Height => height;
 
-    /// <summary>
-    /// Resizes the grid, preserving values at overlapping coordinates.
-    /// </summary>
     public void Resize(int newWidth, int newHeight)
     {
         newWidth = Mathf.Max(0, newWidth);

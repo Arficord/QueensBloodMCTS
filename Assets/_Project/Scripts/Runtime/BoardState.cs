@@ -9,7 +9,7 @@ public class BoardState
 
         for (int i = 0; i < cardLines.Length; i++)
         {
-            cardLines[i] = new CardCellLine(columns);
+            cardLines[i] = new CardCellLine(i, columns);
         }
 
         _lines = cardLines;
@@ -38,10 +38,13 @@ public class BoardState
         {
             for (int zoneY = 0; zoneY < zone.Height; zoneY++)
             {
-                if(zone.GetInfluenceAtCentralPosition(zoneX, zoneY))
-                {
-                    ApplyInfluenceInPosition(player, zone, zoneX + x, zoneY + y, change);
-                }
+                //if(zone.GetInfluenceAtCentralPosition(zoneX, zoneY))
+                //{
+                    //ApplyInfluenceInPosition(player, zone, zoneX + x, zoneY + y, change);
+                    var posX = x + zoneX - zone.Width/2;
+                    var posY = y + zoneY - zone.Height/2;
+                ApplyInfluenceInPosition(player, zone, posX, posY, change);
+                //}
             }
         }
     }

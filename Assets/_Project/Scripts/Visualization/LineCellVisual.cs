@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class LineCellVisual : MonoBehaviour
@@ -5,6 +6,7 @@ public class LineCellVisual : MonoBehaviour
     [SerializeField] private CardVisual cardVisual;
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private PawnContainerVisual pawnContainerVisual;
+    [SerializeField] private TMP_Text debugText;
 
     public void Display(CardCell cardCell)
     {
@@ -13,6 +15,8 @@ public class LineCellVisual : MonoBehaviour
         SetOwnerLook(card);
 
         pawnContainerVisual.UpdateInfluence(cardCell.InfluenceContainer);
+
+        SetDebugInfo(cardCell);
     }
 
     private void SetOwnerLook(Card card)
@@ -23,5 +27,11 @@ public class LineCellVisual : MonoBehaviour
             return;
         }
         meshRenderer.material.color = card.Owner.Color;
+    }
+
+    private void SetDebugInfo(CardCell cardCell)
+    {
+        var position = cardCell.Position;
+        debugText.text = $"{position.ToString()}";
     }
 }
