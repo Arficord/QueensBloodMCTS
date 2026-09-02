@@ -32,15 +32,15 @@ public class BoardState
         logic.OnCardRemoved(this, card, x, y);
     }
 
-    public void ApplyInfluencePattern(CardPlayer player, BoardInfluenceZone zone, int change)
+    public void ApplyInfluencePattern(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)
     {
-        for (int x = 0; x < zone.Width; x++)
+        for (int zoneX = 0; zoneX < zone.Width; zoneX++)
         {
-            for (int y = 0; y < zone.Height; y++)
+            for (int zoneY = 0; zoneY < zone.Height; zoneY++)
             {
-                if(zone.GetInfluenceAtPosition(x, y))
+                if(zone.GetInfluenceAtCentralPosition(zoneX, zoneY))
                 {
-                    ApplyInfluenceInPosition(player, zone, x, y, change);
+                    ApplyInfluenceInPosition(player, zone, zoneX + x, zoneY + y, change);
                 }
             }
         }

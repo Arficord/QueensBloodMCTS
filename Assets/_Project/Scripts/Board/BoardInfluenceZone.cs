@@ -43,6 +43,11 @@ public class BoardInfluenceZone : ISerializationCallbackReceiver
         FlattenToSerializedArray();
     }
 
+    public bool GetInfluenceAtCentralPosition(int x, int y)
+    {
+        return GetInfluenceAtPosition(x + width/2, y + height/2);
+    }
+
     public bool GetInfluenceAtPosition(int x, int y)
     {
         if(x < 0 || x >= width || y < 0 || y >= height)

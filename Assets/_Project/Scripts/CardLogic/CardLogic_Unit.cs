@@ -16,11 +16,11 @@ public class CardLogic_Unit : CardLogic
 
     public void OnCardPlaced(BoardState boardState, Card card, int x, int y)
     {
-        boardState.ApplyInfluencePattern(card.Owner, occupationZone, 1);
+        boardState.ApplyInfluencePattern(card.Owner, occupationZone, x, y, 1);
     }
 
     public void OnCardRemoved(BoardState boardState, Card card, int x, int y)
     {
-        boardState.ApplyInfluencePattern(card.Owner, occupationZone, -1);
+        boardState.ApplyInfluencePattern(card.Owner, occupationZone, x, y, -1);
     }
 }
