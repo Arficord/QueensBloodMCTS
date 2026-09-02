@@ -43,6 +43,17 @@ public class BoardInfluenceZone : ISerializationCallbackReceiver
         FlattenToSerializedArray();
     }
 
+    public bool GetInfluenceAtPosition(int x, int y)
+    {
+        if(x < 0 || x >= width || y < 0 || y >= height)
+        {
+            return false;
+        }
+
+        return influenceMap[x, y];
+    }
+
+    #region Serialization
     public void OnBeforeSerialize()
     {
         FlattenToSerializedArray();
@@ -80,4 +91,5 @@ public class BoardInfluenceZone : ISerializationCallbackReceiver
             for (int y = 0; y < height; y++)
                 flatMap[x + y * width] = influenceMap[x, y];
     }
+    #endregion
 }

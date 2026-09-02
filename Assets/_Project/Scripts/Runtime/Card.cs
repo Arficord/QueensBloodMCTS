@@ -4,8 +4,9 @@ public class Card
     private CardLogic _logic;
     private CardPlayer _owner;
 
-    public CardPlayer Owner { get => _owner; set => _owner = value; }
     public CardData Data { get => _data; set => _data = value; }
+    public CardLogic Logic { get => _logic; set => _logic = value; }
+    public CardPlayer Owner { get => _owner; set => _owner = value; }
 
     public Card(CardData data, CardPlayer owner)
     {

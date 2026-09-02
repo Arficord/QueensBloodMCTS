@@ -783,6 +783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Test
   boardVisual: {fileID: 1476378652}
+  specificTestCard: {fileID: 11400000, guid: bd1b3b0fe2e1fa840963b8052a3c9815, type: 2}
   testCard:
   - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
   - {fileID: 11400000, guid: 0bd8541fc90dc614085fc4f477298e98, type: 2}

@@ -19,9 +19,11 @@ public class CellInfluenceContainer
         player = null;
         var influenceMax = 0; 
         var influenceSum = 0; 
+        var influencers = 0;
 
         foreach (var item in _influences)
         {
+            influencers++;
             var itemInfluence = item.Value;
             var itemPlayer = item.Key;
 
@@ -33,7 +35,12 @@ public class CellInfluenceContainer
             }
         }
 
-        influence = influenceSum - influenceMax;
+        influence = influenceSum;
+
+        if(influencers > 1)
+        {
+            influence -= influenceMax;
+        }
 
         if(influence == 0)
         {
