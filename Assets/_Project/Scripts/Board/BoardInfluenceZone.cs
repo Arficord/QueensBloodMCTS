@@ -55,6 +55,23 @@ public class BoardInfluenceZone : ISerializationCallbackReceiver
         return influenceMap[x, y];
     }
 
+    public BoardInfluenceZone GetMirroredZoneHorizontal()
+    {
+        var mirrored = new BoardInfluenceZone();
+        mirrored.Resize(width, height);
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                mirrored.influenceMap[x, y] = influenceMap[width - 1 - x, y];
+            }
+        }
+
+        mirrored.FlattenToSerializedArray();
+        return mirrored;
+    }
+
     #region Serialization
     public void OnBeforeSerialize()
     {

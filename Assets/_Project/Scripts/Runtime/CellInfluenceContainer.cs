@@ -35,11 +35,11 @@ public class CellInfluenceContainer
             }
         }
 
-        influence = influenceSum;
+        influence = influenceMax;
 
         if(influencers > 1)
         {
-            influence -= influenceMax;
+            influence -= influenceSum - influenceMax; //other than max influences
         }
 
         if(influence == 0)

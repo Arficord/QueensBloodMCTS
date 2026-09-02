@@ -26,7 +26,7 @@ MonoBehaviour:
         requiredOccupation: 1
         power: 1
         occupationZone:
-          width: 3
-          height: 3
-          flatMap: 000000000001010101
+          width: 5
+          height: 5
+          flatMap: 00000000000001010100000100010000010101000000000000
         abilities: []

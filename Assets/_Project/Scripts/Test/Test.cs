@@ -9,14 +9,15 @@ public class Test : MonoBehaviour
 
     private void Awake()
     {
-        var player0 = new CardPlayer("Player 0", Color.blue);
-        var player1 = new CardPlayer("Player 1", Color.red);
+        var player0 = new CardPlayer("Player 0", Color.blue, false);
+        var player1 = new CardPlayer("Player 1", Color.red, true);
 
         var boardState = new BoardState(3, 5);
 
         //boardState.PlaceCard(new Card(specificTestCard, player0), 0, 0);
-        boardState.PlaceCard(new Card(specificTestCard, player0), 2, 0);
-        //boardState.PlaceCard(new Card(specificTestCard, player0), 2, 1);
+        //boardState.PlaceCard(new Card(specificTestCard, player0), 2, 0);
+        boardState.PlaceCard(new Card(specificTestCard, player0), 1, 1);
+        boardState.PlaceCard(new Card(specificTestCard, player1), 3, 1);
 
         //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
         //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
