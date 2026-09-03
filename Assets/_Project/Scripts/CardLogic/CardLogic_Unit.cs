@@ -14,6 +14,26 @@ public class CardLogic_Unit : CardLogic
     public int Power => power;
     public BoardInfluenceZone OccupationZone => occupationZone;
 
+    public override bool CanBePlayed(Card card, GameState gameState)
+    {
+        return GetAwailablePlayMoves(card, gameState).Count > 0;
+    }
+
+    public override List<GameCommand> GetAwailablePlayMoves(Card card, GameState gameState)
+    {
+        var owner = card.Owner;
+        var placements = GetValidPlacements(owner, gameState.BoardState);
+
+        var moves = new List<GameCommand>();
+        for (int i = 0; i < placements.Count; i++)
+        {
+            var move = new GameCommand_PlaceUnitFromHand(card, placements[i]);
+            moves.Add(move);
+        }
+
+        return moves;
+    }
+
     public void OnCardPlaced(BoardState boardState, Card card, int x, int y)
     {
         ChangeInfluence(boardState, card, x, y, 1);
@@ -34,5 +54,48 @@ public class CardLogic_Unit : CardLogic
         }
 
         boardState.ApplyInfluencePattern(owner, zone, x, y, change);
+    }
+
+    private List<CardCell> GetValidPlacements(CardPlayer player, BoardState boardState)
+    {
+        var availablePlacements = new List<CardCell>();
+
+        var lines = boardState.Lines;
+        for (var lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+        {
+            var cells = lines[lineIndex].Cells;
+            for (var cellIndex = 0; cellIndex < cells.Length; cellIndex++)
+            {
+                var cell = cells[cellIndex];
+                if(!IsCellValidPlacement(player, cell))
+                {
+                    continue;
+                }
+
+                availablePlacements.Add(cell);
+            }
+        }
+
+        return availablePlacements;
+    }
+
+    private bool IsCellValidPlacement(CardPlayer player, CardCell cell)
+    {
+        if (!cell.InfluenceContainer.GetPlayerWithMostInfluence(out var influencePlayer, out var influenceAmount))
+        {
+            return false;
+        }
+
+        if (influencePlayer != player)
+        {
+            return false;
+        }
+
+        if (requiredOccupation > influenceAmount)
+        {
+            return false;
+        }
+
+        return true;
     }
 }
