@@ -17,8 +17,8 @@ public class Card
         _owner = owner;
     }
 
-    public List<GameCommand> GetAwailablePlayMoves(CardPlayer player, GameState gameState)
+    public List<GameCommand> GetAwailablePlayMoves(Card card, GameState gameState)
     {
-        return _logic.GetAwailablePlayMoves(player, gameState);
+        return _logic.GetAwailablePlayMoves(card, gameState);
     }
 }

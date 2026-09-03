@@ -17,27 +17,34 @@ public class Test : MonoBehaviour
         players.Add(player1);
 
         var boardState = new BoardState(3, 5);
+        boardState.SetDefaultInfluences(player0, player1);
 
         //boardState.PlaceCard(new Card(specificTestCard, player0), 0, 0);
         //boardState.PlaceCard(new Card(specificTestCard, player0), 2, 0);
         //boardState.PlaceCard(new Card(specificTestCard, player0), 1, 1);
         //boardState.PlaceCard(new Card(specificTestCard, player1), 3, 1);
 
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 1, 1);
 
-        player1.Hand.AddCard(new Card(GetRandomCardData(), player1));
-
-        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
-        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
-        boardState.PlaceCard(new Card(GetRandomCardData(), player0), 1, 1);
-
-        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 0);
-        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 1);
-        boardState.PlaceCard(new Card(GetRandomCardData(), player1), 3, 1);
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 0);
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 1);
+        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 3, 1);
 
         var gameState = new GameState(boardState, players);
+
+        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+
+        var playCard = new Card(specificTestCard, player1);
+        player1.Hand.AddCard(playCard);
+        player1.Hand.AddCard(new Card(GetRandomCardData(), player1));
+
+
+        var playCardMove = new GameCommand_PlayCard(playCard, gameState);
+        playCardMove.Execute();
 
         gameVisual.Display(gameState);
     }

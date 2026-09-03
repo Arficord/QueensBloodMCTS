@@ -27,7 +27,7 @@ public class CardLogic_Unit : CardLogic
         var moves = new List<GameCommand>();
         for (int i = 0; i < placements.Count; i++)
         {
-            var move = new GameCommand_PlaceUnitFromHand(card, placements[i]);
+            var move = new GameCommand_PlaceUnitFromHand(card, placements[i], gameState.BoardState);
             moves.Add(move);
         }
 
