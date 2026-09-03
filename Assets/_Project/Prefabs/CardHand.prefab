@@ -1,0 +1,425 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8921212344029777956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4581475711457163135}
+  - component: {fileID: 7303416531307267765}
+  m_Layer: 0
+  m_Name: CardHand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4581475711457163135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8921212344029777956}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -5.6, y: 0.85, z: -0.5}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 959439222607015673}
+  - {fileID: 4937826878407069476}
+  - {fileID: 3483724172341605524}
+  - {fileID: 5359959648560624524}
+  - {fileID: 8905882475583676723}
+  - {fileID: 2392671743130197458}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+--- !u!114 &7303416531307267765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8921212344029777956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aa65130082ece3408c6579ce531913e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardPlayerHandVisual
+  cardVisuals:
+  - {fileID: 2263377613162756642}
+  - {fileID: 6250735094687210495}
+  - {fileID: 2477280770892144719}
+  - {fileID: 6366924355625051991}
+  - {fileID: 7611560541772379624}
+  - {fileID: 3678815648169953545}
+--- !u!1001 &1274483855429120488
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!4 &5359959648560624524 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 1274483855429120488}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6366924355625051991 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 1274483855429120488}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+--- !u!1001 &2254942032527412544
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!4 &4937826878407069476 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 2254942032527412544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6250735094687210495 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 2254942032527412544}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+--- !u!1001 &2329920508175983447
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!114 &7611560541772379624 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 2329920508175983447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+--- !u!4 &8905882475583676723 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 2329920508175983447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6241173611837779101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!4 &959439222607015673 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 6241173611837779101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2263377613162756642 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 6241173611837779101}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+--- !u!1001 &7752148632663258864
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!114 &2477280770892144719 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 7752148632663258864}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+--- !u!4 &3483724172341605524 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 7752148632663258864}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8861391851921563574
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4581475711457163135}
+    m_Modifications:
+    - target: {fileID: 1714263337573253471, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Name
+      value: Card_5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2127968547500808044, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8ad4338a05dc2704ab3b3d69a6c24f36, type: 3}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+--- !u!4 &2392671743130197458 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6615091546271285860, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 8861391851921563574}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3678815648169953545 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5328949850518247103, guid: 78c1efa42ce5cf040939b409961a1a81, type: 3}
+  m_PrefabInstance: {fileID: 8861391851921563574}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484e1ebaf057d504a8270f5befc1c83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual

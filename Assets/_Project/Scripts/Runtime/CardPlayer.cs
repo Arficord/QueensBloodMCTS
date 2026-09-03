@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class CardPlayer
 {
+    private CardPlayerHand _hand = new CardPlayerHand();
     private string _title;
     private Color _color;
     private bool _mirror;
 
+    public CardPlayerHand Hand => _hand;
     public string Title => _title;
     public Color Color => _color;
     public bool Mirror => _mirror;
