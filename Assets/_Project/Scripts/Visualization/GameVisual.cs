@@ -1,13 +1,16 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameVisual : MonoBehaviour
 {
-    [SerializeField] private List<CardPlayerHandVisual> handVisuals;
+    [SerializeField] private TMP_Text turnPlayerLabel;
     [SerializeField] private BoardVisual boardVisual;
+    [SerializeField] private List<CardPlayerHandVisual> handVisuals;
 
     public void Display(GameState gameState)
     {
+        DisplayTurnLabel(gameState.TurnPlayer);
         boardVisual.DisplayState(gameState.BoardState);
 
         var players = gameState.Players;
@@ -15,5 +18,11 @@ public class GameVisual : MonoBehaviour
         {
             handVisuals[i].Display(players[i].Hand);
         }
+    }
+
+    private void DisplayTurnLabel(CardPlayer cardPlayer)
+    {
+        turnPlayerLabel.text = cardPlayer.Title;
+        turnPlayerLabel.color = cardPlayer.Color;
     }
 }

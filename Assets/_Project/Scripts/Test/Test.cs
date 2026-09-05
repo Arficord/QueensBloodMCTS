@@ -42,7 +42,7 @@ public class Test : MonoBehaviour
 
         //gameVisual.Display(gameState);
 
-        StartCoroutine(PlaySequence(gameState, player1, randomChoiceHandler));
+        StartCoroutine(PlaySequence(gameState, randomChoiceHandler));
     }
 
     private CardData GetRandomCardData()
@@ -51,13 +51,15 @@ public class Test : MonoBehaviour
         return cardData;
     }
 
-    private IEnumerator PlaySequence(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
+    private IEnumerator PlaySequence(GameState gameState, IChoiceHandler choiceHandler)
     {
         while (true)
         {
             yield return new WaitForSeconds(2f);
-            var playCard = new Card(specificTestCard, player);
-            player.Hand.AddCard(playCard);
+            var currentPlayer = gameState.TurnPlayer;
+
+            var playCard = new Card(specificTestCard, currentPlayer);
+            currentPlayer.Hand.AddCard(playCard);
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
@@ -65,6 +67,7 @@ public class Test : MonoBehaviour
             playCardMove.Execute(choiceHandler);
 
             gameVisual.Display(gameState);
+            gameState.NextTurn();
         }
     }
 }
