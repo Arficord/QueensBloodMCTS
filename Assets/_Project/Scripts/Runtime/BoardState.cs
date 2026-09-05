@@ -1,3 +1,5 @@
+using System;
+
 public class BoardState
 {
     private CardCellLine[] _lines;
@@ -15,14 +17,6 @@ public class BoardState
         _lines = cardLines;
     }
 
-    public void PlaceCard(Card card, int x, int y)
-    {
-        var cell = _lines[y].GetCell(x);
-        cell.Card = card;
-        var logic = card.Logic as CardLogic_Unit;
-        logic.OnCardPlaced(this, card, x, y);
-    }
-
     public void RemoveCard(int x, int y)
     {
         var cell = _lines[y].GetCell(x);
@@ -30,6 +24,16 @@ public class BoardState
         cell.Card = null;
         var logic = card.Logic as CardLogic_Unit;
         logic.OnCardRemoved(this, card, x, y);
+    }
+
+    public void SetDefaultInfluences(CardPlayer player0, CardPlayer player1)
+    {
+        for (int i = 0; i < _lines.Length; i++)
+        {
+            var line = _lines[i];
+            line.Cells[0].InfluenceContainer.ChangeInfluenceBy(player0, 1);
+            line.Cells[^1].InfluenceContainer.ChangeInfluenceBy(player1, 1);
+        }
     }
 
     public void ApplyInfluencePattern(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)

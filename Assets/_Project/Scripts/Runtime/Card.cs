@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public class Card
 {
     private CardData _data;
@@ -13,5 +15,10 @@ public class Card
         _data = data;
         _logic = _data.CardLogic;
         _owner = owner;
+    }
+
+    public List<GameCommand> GetAwailablePlayMoves(Card card, GameState gameState)
+    {
+        return _logic.GetAwailablePlayMoves(card, gameState);
     }
 }
