@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Test : MonoBehaviour
 {
@@ -47,11 +49,31 @@ public class Test : MonoBehaviour
         playCardMove.Execute();
 
         gameVisual.Display(gameState);
+
+        StartCoroutine(PlaySequence(gameState, player1));
     }
 
     private CardData GetRandomCardData()
     {
         var cardData = testCard[Random.Range(0, testCard.Count)];
         return cardData;
+    }
+
+    private IEnumerator PlaySequence(GameState gameState, CardPlayer player)
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(2f);
+            var playCard = new Card(specificTestCard, player);
+            player.Hand.AddCard(playCard);
+            player.Hand.AddCard(new Card(GetRandomCardData(), player));
+            gameVisual.Display(gameState);
+            yield return new WaitForSeconds(0.1f);
+
+            var playCardMove = new GameCommand_PlayCard(playCard, gameState);
+            playCardMove.Execute();
+
+            gameVisual.Display(gameState);
+        }
     }
 }

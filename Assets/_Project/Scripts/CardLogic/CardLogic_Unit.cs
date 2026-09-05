@@ -81,6 +81,11 @@ public class CardLogic_Unit : CardLogic
 
     private bool IsCellValidPlacement(CardPlayer player, CardCell cell)
     {
+        if (cell.Card != null)
+        {
+            return false;
+        }
+
         if (!cell.InfluenceContainer.GetPlayerWithMostInfluence(out var influencePlayer, out var influenceAmount))
         {
             return false;
