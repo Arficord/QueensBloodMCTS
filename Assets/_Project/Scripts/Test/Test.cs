@@ -11,8 +11,7 @@ public class Test : MonoBehaviour
 
     private void Awake()
     {
-        var randomChoiceHandler = new RandomChoiceHandler();
-
+        //Init
         var players = new List<CardPlayer>();
 
         var player0 = new CardPlayer("Player 0", Color.blue, false);
@@ -23,36 +22,27 @@ public class Test : MonoBehaviour
         var boardState = new BoardState(3, 5);
         boardState.SetDefaultInfluences(player0, player1);
 
-        //boardState.PlaceCard(new Card(specificTestCard, player0), 0, 0);
-        //boardState.PlaceCard(new Card(specificTestCard, player0), 2, 0);
-        //boardState.PlaceCard(new Card(specificTestCard, player0), 1, 1);
-        //boardState.PlaceCard(new Card(specificTestCard, player1), 3, 1);
-
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 1);
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 0, 2);
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player0), 1, 1);
-
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 0);
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 4, 1);
-        //boardState.PlaceCard(new Card(GetRandomCardData(), player1), 3, 1);
-
         var gameState = new GameState(boardState, players);
+        
+        //Ai
+        var randomChoiceHandler = new RandomChoiceHandler();
 
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        //Test itself
+        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
+        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
 
-        var playCard = new Card(specificTestCard, player1);
-        player1.Hand.AddCard(playCard);
-        player1.Hand.AddCard(new Card(GetRandomCardData(), player1));
+        //var playCard = new Card(specificTestCard, player1);
+        //player1.Hand.AddCard(playCard);
+        //player1.Hand.AddCard(new Card(GetRandomCardData(), player1));
 
 
-        var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-        playCardMove.Execute(randomChoiceHandler);
+        //var playCardMove = new GameCommand_PlayCard(playCard, gameState);
+        //playCardMove.Execute(randomChoiceHandler);
 
-        gameVisual.Display(gameState);
+        //gameVisual.Display(gameState);
 
-        StartCoroutine(PlaySequence(gameState, player1, randomChoiceHandler));
+        StartCoroutine(PlaySequence(gameState, randomChoiceHandler));
     }
 
     private CardData GetRandomCardData()
@@ -61,13 +51,15 @@ public class Test : MonoBehaviour
         return cardData;
     }
 
-    private IEnumerator PlaySequence(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
+    private IEnumerator PlaySequence(GameState gameState, IChoiceHandler choiceHandler)
     {
         while (true)
         {
             yield return new WaitForSeconds(2f);
-            var playCard = new Card(specificTestCard, player);
-            player.Hand.AddCard(playCard);
+            var currentPlayer = gameState.TurnPlayer;
+
+            var playCard = new Card(specificTestCard, currentPlayer);
+            currentPlayer.Hand.AddCard(playCard);
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
@@ -75,6 +67,7 @@ public class Test : MonoBehaviour
             playCardMove.Execute(choiceHandler);
 
             gameVisual.Display(gameState);
+            gameState.NextTurn();
         }
     }
 }
