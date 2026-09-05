@@ -11,7 +11,7 @@ public class GameCommand_PlaceUnitFromHand : GameCommand
         _boardState = boardState;
     }
 
-    public override void Execute()
+    public override void Execute(IChoiceHandler choiceHandler)
     {
         _placementCell.Card = _card;
         var logic = _card.Logic as CardLogic_Unit;

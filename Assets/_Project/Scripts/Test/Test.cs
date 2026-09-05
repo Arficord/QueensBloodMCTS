@@ -11,6 +11,8 @@ public class Test : MonoBehaviour
 
     private void Awake()
     {
+        var randomChoiceHandler = new RandomChoiceHandler();
+
         var players = new List<CardPlayer>();
 
         var player0 = new CardPlayer("Player 0", Color.blue, false);
@@ -46,11 +48,11 @@ public class Test : MonoBehaviour
 
 
         var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-        playCardMove.Execute();
+        playCardMove.Execute(randomChoiceHandler);
 
         gameVisual.Display(gameState);
 
-        StartCoroutine(PlaySequence(gameState, player1));
+        StartCoroutine(PlaySequence(gameState, player1, randomChoiceHandler));
     }
 
     private CardData GetRandomCardData()
@@ -59,19 +61,18 @@ public class Test : MonoBehaviour
         return cardData;
     }
 
-    private IEnumerator PlaySequence(GameState gameState, CardPlayer player)
+    private IEnumerator PlaySequence(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
     {
         while (true)
         {
             yield return new WaitForSeconds(2f);
             var playCard = new Card(specificTestCard, player);
             player.Hand.AddCard(playCard);
-            player.Hand.AddCard(new Card(GetRandomCardData(), player));
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
             var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-            playCardMove.Execute();
+            playCardMove.Execute(choiceHandler);
 
             gameVisual.Display(gameState);
         }

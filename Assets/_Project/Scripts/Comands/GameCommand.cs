@@ -1,4 +1,4 @@
 public abstract class GameCommand
 {
-    public abstract void Execute();
+    public abstract void Execute(IChoiceHandler choiceHandler);
 }

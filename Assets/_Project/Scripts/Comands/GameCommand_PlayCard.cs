@@ -11,7 +11,7 @@ public class GameCommand_PlayCard : GameCommand
         _gameState = gameState;
     }
 
-    public override void Execute()
+    public override async void Execute(IChoiceHandler choiceHandler)
     {
         var owner = _card.Owner;
         var hand = owner.Hand;
@@ -25,8 +25,8 @@ public class GameCommand_PlayCard : GameCommand
         }
 
         Debug.LogWarning("Command is currently choosing move randomly");
-        var executeMove = moves[Random.Range(0, moves.Count)];
-        executeMove.Execute();
+        var playMove = await choiceHandler.SelectMove(moves, _gameState, owner);
+        playMove.Execute(choiceHandler);
 
         hand.RemoveCard(_card);
     }
