@@ -6,6 +6,7 @@ public class CardPlayer
     private string _title;
     private Color _color;
     private bool _mirror;
+    internal bool Passed;
 
     public CardPlayerHand Hand => _hand;
     public string Title => _title;

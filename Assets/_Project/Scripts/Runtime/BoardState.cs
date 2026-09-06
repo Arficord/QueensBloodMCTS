@@ -79,4 +79,17 @@ public class BoardState
 
         _lines[y].ScoreContainer.ChangeScoreBy(owner, change);
     }
+
+    public int TryGetPlayerBoardScore(CardPlayer player)
+    {
+        var score = 0;
+
+        for (int i = 0; i < _lines.Length; i++)
+        {
+            var line = _lines[i];
+            score += line.ScoreContainer.GetPlayerScore(player);
+        }
+
+        return score;
+    }
 }

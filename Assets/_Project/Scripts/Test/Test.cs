@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Test : MonoBehaviour
 {
     [SerializeField] private GameVisual gameVisual;
     [SerializeField] private CardData specificTestCard;
     [SerializeField] private List<CardData> testCard = new List<CardData>();
+
+    private Coroutine _playCoroutine;
 
     private void Awake()
     {
@@ -23,7 +24,7 @@ public class Test : MonoBehaviour
         boardState.SetDefaultInfluences(player0, player1);
 
         var gameState = new GameState(boardState, players);
-        
+        gameState.onGameEnded += OnGameEnded;
         //Ai
         var randomChoiceHandler = new RandomChoiceHandler();
 
@@ -42,7 +43,18 @@ public class Test : MonoBehaviour
 
         //gameVisual.Display(gameState);
 
-        StartCoroutine(PlaySequence(gameState, randomChoiceHandler));
+        _playCoroutine = StartCoroutine(PlaySequence(gameState, randomChoiceHandler));
+    }
+
+    private void OnGameEnded(CardPlayer player)
+    {
+        StopCoroutine(_playCoroutine);
+        if(player == null)
+        {
+            Debug.Log("Game Ended: DRAW");
+            return;
+        }
+        Debug.Log($"Game Ended: {player.Title} is a WINNER");
     }
 
     private CardData GetRandomCardData()
@@ -63,11 +75,21 @@ public class Test : MonoBehaviour
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
-            var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-            playCardMove.Execute(choiceHandler);
+            var awailableCardMoves = playCard.GetAwailablePlayMoves(playCard, gameState);
+
+            if (awailableCardMoves != null && awailableCardMoves.Count != 0)
+            {
+                var playCardMove = new GameCommand_PlayCard(playCard, gameState);
+                playCardMove.Execute(choiceHandler);
+            }
+            else
+            {
+                var passMove = new GameCommand_Pass(currentPlayer);
+                passMove.Execute(choiceHandler);
+            }
 
             gameVisual.Display(gameState);
-            gameState.NextTurn();
+            gameState.EndTurn();
         }
     }
 }

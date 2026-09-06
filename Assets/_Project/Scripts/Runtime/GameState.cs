@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Unity.Multiplayer.PlayMode;
 
 public class GameState
 {
@@ -6,6 +8,7 @@ public class GameState
     private List<CardPlayer> _players;
     private int _turnPlayerIndex;
 
+    public Action<CardPlayer> onGameEnded;
     public BoardState BoardState => _boardState;
     public List<CardPlayer> Players => _players;
     public CardPlayer TurnPlayer => _players[_turnPlayerIndex];
@@ -16,9 +19,72 @@ public class GameState
         _players = players;
     }
 
-    public void NextTurn()
+    public bool TryGetPlayerWithMostScore(out CardPlayer player, out int score)
     {
+        player = null;
+        var scoreMax = 0;
+        var multipleMaxScores = false;
+
+        foreach (var itemPlayer in _players)
+        {
+            var itemScore = _boardState.TryGetPlayerBoardScore(itemPlayer);
+
+            if (itemScore == scoreMax)
+            {
+                multipleMaxScores = true;
+                continue;
+            }
+
+            if (itemScore > scoreMax)
+            {
+                scoreMax = itemScore;
+                player = itemPlayer;
+                multipleMaxScores = false;
+            }
+        }
+
+        if (multipleMaxScores)
+        {
+            player = null;
+        }
+
+        score = scoreMax;
+        return player != null;
+    }
+
+    public void EndTurn()
+    {
+        if(IsAllPlayersPassed())
+        {
+            EndGame();
+            return;
+        }
+
         _turnPlayerIndex++;
         _turnPlayerIndex %= _players.Count;
+        TurnPlayer.Passed = false;
     }
+
+    private void EndGame()
+    {
+        if(!TryGetPlayerWithMostScore(out var winner, out var score))
+        {
+            //Draw
+        }
+        onGameEnded?.Invoke(winner);
+    }
+
+    private bool IsAllPlayersPassed()
+    {
+        for (int i = 0; i < _players.Count; i++)
+        {
+            if(!_players[i].Passed)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 }
