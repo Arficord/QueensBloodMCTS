@@ -37,11 +37,13 @@ public class CardLogic_Unit : CardLogic
     public void OnCardPlaced(BoardState boardState, Card card, int x, int y)
     {
         ChangeInfluence(boardState, card, x, y, 1);
+        ChangeScore(boardState, card, x, y, power);
     }
 
     public void OnCardRemoved(BoardState boardState, Card card, int x, int y)
     {
         ChangeInfluence(boardState, card, x, y, -1);
+        ChangeScore(boardState, card, x, y, -power);
     }
 
     private void ChangeInfluence(BoardState boardState, Card card, int x, int y, int change)
@@ -54,6 +56,12 @@ public class CardLogic_Unit : CardLogic
         }
 
         boardState.ApplyInfluencePattern(owner, zone, x, y, change);
+    }
+
+    private void ChangeScore(BoardState boardState, Card card, int x, int y, int change)
+    {
+        var owner = card.Owner;
+        boardState.ChangeScore(owner, y, change);
     }
 
     private List<CardCell> GetValidPlacements(CardPlayer player, BoardState boardState)

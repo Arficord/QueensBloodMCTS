@@ -11,7 +11,7 @@ public class GameVisual : MonoBehaviour
     public void Display(GameState gameState)
     {
         DisplayTurnLabel(gameState.TurnPlayer);
-        boardVisual.DisplayState(gameState.BoardState);
+        boardVisual.DisplayState(gameState.BoardState, gameState);
 
         var players = gameState.Players;
         for (int i = 0; i < players.Count; i++)

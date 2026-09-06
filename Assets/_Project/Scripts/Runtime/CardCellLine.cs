@@ -1,19 +1,22 @@
 public class CardCellLine
 {
-    private CardCell[] cells;
-    public CardCell[] Cells { get => cells; set => cells = value; }
+    private CardCell[] _cells;
+    private LineScoreContainer _scoreContainer = new();
+
+    public CardCell[] Cells => _cells;
+    public LineScoreContainer ScoreContainer => _scoreContainer;
 
     public CardCellLine(int lineIndex, int cellCount)
     {
-        cells = new CardCell[cellCount];
-        for (int i = 0; i < cells.Length; i++)
+        _cells = new CardCell[cellCount];
+        for (int i = 0; i < _cells.Length; i++)
         {
-            cells[i] = new CardCell(i, lineIndex);
+            _cells[i] = new CardCell(i, lineIndex);
         }
     }
 
     public CardCell GetCell(int x)
     {
-        return cells[x];
+        return _cells[x];
     }
 }

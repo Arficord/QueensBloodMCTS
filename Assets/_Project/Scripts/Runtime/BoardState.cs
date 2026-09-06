@@ -69,4 +69,14 @@ public class BoardState
 
         line.GetCell(x).InfluenceContainer.ChangeInfluenceBy(player, change);
     }
+
+    public void ChangeScore(CardPlayer owner, int y, int change)
+    {
+        if (y < 0 || y >= _lines.Length)
+        {
+            return;
+        }
+
+        _lines[y].ScoreContainer.ChangeScoreBy(owner, change);
+    }
 }
