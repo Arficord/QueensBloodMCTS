@@ -67,7 +67,7 @@ public class Test : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(1f);
             var currentPlayer = gameState.TurnPlayer;
 
             var playCard = new Card(specificTestCard, currentPlayer);
@@ -75,12 +75,14 @@ public class Test : MonoBehaviour
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
-            var awailableCardMoves = playCard.GetAwailablePlayMoves(playCard, gameState);
+            var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
 
-            if (awailableCardMoves != null && awailableCardMoves.Count != 0)
+            if (playableCards.Count != 0)
             {
-                var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-                playCardMove.Execute(choiceHandler);
+                var moveSelectionTask = choiceHandler.SelectMove(playableCards, gameState, currentPlayer);
+                yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
+                var moveToPlay = moveSelectionTask.Result;
+                moveToPlay.Execute(choiceHandler);
             }
             else
             {
