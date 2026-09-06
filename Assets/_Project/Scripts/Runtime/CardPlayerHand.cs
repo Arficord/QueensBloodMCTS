@@ -15,4 +15,35 @@ public class CardPlayerHand
     {
         _cards.Remove(card);
     }
+
+    public List<GameCommand> GetCardPlayMoves(GameState gameState)
+    {
+        var playableCards = GetPlayableCards(gameState);
+        var moves = new List<GameCommand>();
+        for (int i = 0; i < playableCards.Count; i++)
+        {
+            var card = playableCards[i];
+            moves.Add(new GameCommand_PlayCard(card, gameState));
+        }
+
+        return moves;
+    }
+
+    public List<Card> GetPlayableCards(GameState gameState)
+    {
+        var playableCards = new List<Card>();
+
+        for (int i = 0; i < _cards.Count; i++)
+        {
+            var card = _cards[i];
+            var awailableCardMoves = card.GetAwailablePlayMoves(card, gameState);
+
+            if (awailableCardMoves != null && awailableCardMoves.Count != 0)
+            {
+                playableCards.Add(card);
+            }
+        }
+
+        return playableCards;
+    }
 }
