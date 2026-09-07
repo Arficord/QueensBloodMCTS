@@ -30,16 +30,41 @@ public class MctsChoiceHandler : IChoiceHandler
         return bestMove;
     }
 
-    private float GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player)
+    private float GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player, int iterations)
     {
-        var gameStageClone = new GameState(gameState);
+        float games = 0;
+        float gameResultSum = 0;
 
+        for (int i = 0; i < iterations; i++)
+        {
+            var gameStageClone = new GameState(gameState);
+            //TODO: apply move
+            var gameResult = PlayFullGame(gameState, player);
+            gameResultSum += gameResult;
+            games++;
+        }
+
+        var successRate = gameResultSum / games;
+        return successRate;
+    }
+
+    private float PlayFullGame(GameState gameState, CardPlayer player)
+    {
+        for (int i = 0; i < 99999; i++)
+        {
+            //while(currentPlayerHasMovesLeft)
+            {
+                //var moves = gameState.GetCurrentPlayerMoves
+                //moves[random].Execute(gameState, player)
+            }
+            gameState.EndTurn();
+            //if(gameState.GameEnded)
+            //{
+            //    return player == gameState.winner 1 : 0;
+            //}
+        }
+
+        Debug.LogError("Cannot finish game in 99999 moves");
         return 0;
-        //repeat 1000 times:
-        //  clone game state
-        //  apply move
-        //  play until game concluded
-        //
-        //return win rate
     }
 }
