@@ -5,6 +5,19 @@ public class LineScoreContainer : MonoBehaviour
 {
     private Dictionary<CardPlayer, int> _scores = new Dictionary<CardPlayer, int>();
 
+    public LineScoreContainer()
+    {
+    }
+
+    public LineScoreContainer(LineScoreContainer scoreContainer, CloneContainer cloneContainer)
+    {
+        foreach (var scoreCopyPair in scoreContainer._scores)
+        {
+            var clonePlayer = cloneContainer.GetCloneForOriginal(scoreCopyPair.Key);
+            _scores[clonePlayer] = scoreCopyPair.Value;
+        }
+    }
+
     public int GetPlayerScore(CardPlayer player)
     {
         if (_scores.TryGetValue(player, out int score))

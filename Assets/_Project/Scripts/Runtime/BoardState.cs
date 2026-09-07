@@ -17,6 +17,17 @@ public class BoardState
         _lines = cardLines;
     }
 
+    public BoardState(BoardState cloneTarget, CloneContainer cloneContainer)
+    {
+        var lines = cloneTarget.Lines;
+        _lines = new CardCellLine[lines.Length];
+
+        for (int i = 0; i <= lines.Length; i++)
+        {
+            _lines[i] = new CardCellLine(lines[i], cloneContainer);
+        }
+    }
+
     public void RemoveCard(int x, int y)
     {
         var cell = _lines[y].GetCell(x);

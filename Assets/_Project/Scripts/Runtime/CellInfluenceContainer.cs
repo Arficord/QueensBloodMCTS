@@ -4,6 +4,19 @@ public class CellInfluenceContainer
 {
     private Dictionary<CardPlayer, int> _influences = new Dictionary<CardPlayer, int>();
 
+    public CellInfluenceContainer()
+    {
+    }
+
+    public CellInfluenceContainer(CellInfluenceContainer influenceContainer, CloneContainer cloneContainer)
+    {
+        foreach (var influenceCopyPair in _influences)
+        {
+            var clonePlayer = cloneContainer.GetCloneForOriginal(influenceCopyPair.Key);
+            _influences[clonePlayer] = influenceCopyPair.Value;
+        }
+    }
+
     public void ChangeInfluenceBy(CardPlayer player, int amount)
     {
         if (!_influences.TryGetValue(player, out int currentInfluence))

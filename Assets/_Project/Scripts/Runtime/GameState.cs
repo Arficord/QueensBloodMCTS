@@ -19,6 +19,24 @@ public class GameState
         _players = players;
     }
 
+    public GameState(GameState cloneTarget)
+    {
+        var cloneContainer = new CloneContainer();
+
+        var players = cloneTarget.Players;
+        _players = new List<CardPlayer>();
+        for (int i = 0; i < players.Count; i++)
+        {
+            var player = players[i];
+            var clonePlayer = new CardPlayer(player);
+            _players.Add(clonePlayer);
+            cloneContainer.SetCloneForOriginal(player, clonePlayer);
+        }
+
+        _boardState = new BoardState(cloneTarget.BoardState, cloneContainer);
+        _turnPlayerIndex = cloneTarget._turnPlayerIndex;
+    }
+
     public bool TryGetPlayerWithMostScore(out CardPlayer player, out int score)
     {
         player = null;
