@@ -26,7 +26,7 @@ public class Test : MonoBehaviour
         var gameState = new GameState(boardState, players);
         gameState.onGameEnded += OnGameEnded;
         //Ai
-        var randomChoiceHandler = new RandomChoiceHandler();
+        var choiceHandler = new RandomChoiceHandler();
 
         //Test itself
         //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
@@ -43,7 +43,7 @@ public class Test : MonoBehaviour
 
         //gameVisual.Display(gameState);
 
-        _playCoroutine = StartCoroutine(PlaySequence(gameState, randomChoiceHandler));
+        _playCoroutine = StartCoroutine(PlaySequence(gameState, choiceHandler));
     }
 
     private void OnGameEnded(CardPlayer player)

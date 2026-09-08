@@ -6,11 +6,13 @@ public class GameState
     private BoardState _boardState;
     private List<CardPlayer> _players;
     private int _turnPlayerIndex;
+    private bool _gameEnded;
 
     public Action<CardPlayer> onGameEnded;
     public BoardState BoardState => _boardState;
     public List<CardPlayer> Players => _players;
     public CardPlayer TurnPlayer => _players[_turnPlayerIndex];
+    public bool IsGameEnded => _gameEnded;
 
     public GameState(BoardState boardState, List<CardPlayer> players)
     {
@@ -18,10 +20,9 @@ public class GameState
         _players = players;
     }
 
-    public GameState(GameState cloneTarget)
+    public GameState(GameState cloneTarget, out CloneContainer cloneContainer)
     {
-        var cloneContainer = new CloneContainer();
-
+        cloneContainer = new CloneContainer();
         var players = cloneTarget.Players;
         _players = new List<CardPlayer>();
         for (int i = 0; i < players.Count; i++)
@@ -34,6 +35,7 @@ public class GameState
 
         _boardState = new BoardState(cloneTarget.BoardState, cloneContainer);
         _turnPlayerIndex = cloneTarget._turnPlayerIndex;
+        _gameEnded = cloneTarget._gameEnded;
     }
 
     public bool TryGetPlayerWithMostScore(out CardPlayer player, out int score)

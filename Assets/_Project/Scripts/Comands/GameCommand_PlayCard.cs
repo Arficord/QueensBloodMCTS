@@ -30,4 +30,12 @@ public class GameCommand_PlayCard : GameCommand
 
         hand.RemoveCard(_card);
     }
+
+    public override GameCommand CloneForState(GameState gameState, CloneContainer cloneContainer)
+    {
+        Debug.LogError("DO not clone the card");
+        var card = new Card(_card, cloneContainer);
+        var clone = new GameCommand_PlayCard(card, gameState);
+        return clone;
+    }
 }
