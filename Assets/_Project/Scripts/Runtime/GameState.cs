@@ -11,8 +11,10 @@ public class GameState
     public Action<CardPlayer> onGameEnded;
     public BoardState BoardState => _boardState;
     public List<CardPlayer> Players => _players;
+    public int TurnPlayerIndex => _turnPlayerIndex;
     public CardPlayer TurnPlayer => _players[_turnPlayerIndex];
     public bool IsGameEnded => _gameEnded;
+
 
     public GameState(BoardState boardState, List<CardPlayer> players)
     {
@@ -81,7 +83,10 @@ public class GameState
 
         _turnPlayerIndex++;
         _turnPlayerIndex %= _players.Count;
-        TurnPlayer.Passed = false;
+
+        var turnPlayer = TurnPlayer;
+        turnPlayer.Passed = false;
+        turnPlayer.OnTurnStarted();
     }
 
     private void EndGame()
@@ -90,6 +95,8 @@ public class GameState
         {
             //Draw
         }
+
+        _gameEnded = true;
         onGameEnded?.Invoke(winner);
     }
 

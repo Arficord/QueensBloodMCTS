@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Multiplayer.PlayMode;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Test : MonoBehaviour
 {
@@ -20,6 +22,9 @@ public class Test : MonoBehaviour
         var player1 = new CardPlayer("Player 1", Color.red, true);
         players.Add(player1);
 
+        PopulateDeck(player0);
+        PopulateDeck(player1);
+
         var boardState = new BoardState(3, 5);
         boardState.SetDefaultInfluences(player0, player1);
 
@@ -27,7 +32,8 @@ public class Test : MonoBehaviour
         gameState.onGameEnded += OnGameEnded;
         //Ai
         //var choiceHandler = new RandomChoiceHandler();
-        var choiceHandler = new MctsChoiceHandler();
+        var mctsChoiceHandler = new MctsChoiceHandler();
+        var randomChoiceHandler = new RandomChoiceHandler();
 
         //Test itself
         //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
@@ -44,7 +50,22 @@ public class Test : MonoBehaviour
 
         //gameVisual.Display(gameState);
 
-        _playCoroutine = StartCoroutine(PlaySequence(gameState, choiceHandler));
+        _playCoroutine = StartCoroutine(PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler));
+    }
+
+    private void PopulateDeck(CardPlayer player)
+    {
+        for (int i = 0; i < 30; i++)
+        {
+            //var playCard = new Card(GetRandomCardData(), player);
+            var playCard = new Card(specificTestCard, player);
+            player.Deck.AddCard(playCard);
+        }
+
+        for (int i = 0; i < 5; i++)
+        {
+            player.TakeCardFromDeck();
+        }
     }
 
     private void OnGameEnded(CardPlayer player)
@@ -64,31 +85,29 @@ public class Test : MonoBehaviour
         return cardData;
     }
 
-    private IEnumerator PlaySequence(GameState gameState, IChoiceHandler choiceHandler)
+    private IEnumerator PlaySequence(GameState gameState, IChoiceHandler choiceHandlerPlayer0, IChoiceHandler choiceHandlerPlayer1)
     {
         while (true)
         {
             yield return new WaitForSeconds(1f);
-            var currentPlayer = gameState.TurnPlayer;
-
-            var playCard = new Card(specificTestCard, currentPlayer);
-            currentPlayer.Hand.AddCard(playCard);
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
 
+            var currentPlayer = gameState.TurnPlayer;
+            var handler = gameState.TurnPlayerIndex == 0 ? choiceHandlerPlayer0 : choiceHandlerPlayer1;
             var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
 
             if (playableCards.Count != 0)
             {
-                var moveSelectionTask = choiceHandler.SelectMove(playableCards, gameState, currentPlayer);
+                var moveSelectionTask = handler.SelectMove(playableCards, gameState, currentPlayer);
                 yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
                 var moveToPlay = moveSelectionTask.Result;
-                moveToPlay.Execute(choiceHandler);
+                moveToPlay.Execute(handler);
             }
             else
             {
                 var passMove = new GameCommand_Pass(currentPlayer);
-                passMove.Execute(choiceHandler);
+                passMove.Execute(handler);
             }
 
             gameVisual.Display(gameState);

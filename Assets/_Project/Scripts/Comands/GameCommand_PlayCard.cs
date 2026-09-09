@@ -24,7 +24,6 @@ public class GameCommand_PlayCard : GameCommand
             return;
         }
 
-        Debug.LogWarning("Command is currently choosing move randomly");
         var playMove = await choiceHandler.SelectMove(moves, _gameState, owner);
         playMove.Execute(choiceHandler);
 

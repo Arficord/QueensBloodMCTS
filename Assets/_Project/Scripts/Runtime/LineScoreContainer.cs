@@ -1,7 +1,6 @@
 using System.Collections.Generic;
-using UnityEngine;
 
-public class LineScoreContainer : MonoBehaviour
+public class LineScoreContainer
 {
     private Dictionary<CardPlayer, int> _scores = new Dictionary<CardPlayer, int>();
 

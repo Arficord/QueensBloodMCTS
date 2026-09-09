@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 
 public class MctsChoiceHandler : IChoiceHandler
 {
+    private const int ProbabilityCheckMoveItterations = 1000;
+    private const int MaxLookupMoves = 100;
+
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
@@ -21,7 +23,7 @@ public class MctsChoiceHandler : IChoiceHandler
         for (int i = 0; i < moves.Count; i++)
         {
             var move = moves[i];
-            var successRate = GetMoveSuccessProbability(move, gameState, player, 99999);
+            var successRate = GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
 
             if(successRate > bestSuccessRate)
             {
@@ -29,7 +31,7 @@ public class MctsChoiceHandler : IChoiceHandler
                 bestSuccessRate = successRate;
             }
         }
-
+        Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate");
         return bestMove;
     }
 
@@ -42,36 +44,35 @@ public class MctsChoiceHandler : IChoiceHandler
         for (int i = 0; i < iterations; i++)
         {
             var gameStageClone = new GameState(gameState, out var cloneContainer);
-            var moveClone = move.CloneForState(gameState, cloneContainer);
+            var moveClone = move.CloneForState(gameStageClone, cloneContainer);
+            var playerClone = cloneContainer.GetCloneForOriginal(player);
+
             moveClone.Execute(_internalChoiceHandler);
             gameStageClone.EndTurn();
-            var gameResult = PlayFullGame(gameState, player, _internalChoiceHandler);
+            var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
             gameResultSum += gameResult;
             games++;
-            Debug.Log($"Mind Game [{games}] ended result: {gameResult}");
+            Debug.Log($"{player.Title}: Mind Game [{games}] ended result: {gameResult}");
         }
 
         var successRate = gameResultSum / games;
+        Debug.Log($"{player.Title}: SuccessRate: {gameResultSum} / {games} = {successRate}");
         return successRate;
     }
 
     private float PlayFullGame(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
     {
-        for (int i = 0; i < 99999; i++)
+        for (int i = 0; i < MaxLookupMoves; i++)
         {
-            //while(currentPlayerHasMovesLeft)
-            {
-                //var moves = gameState.GetCurrentPlayerMoves
-                //moves[random].Execute(gameState, player)
-            }
             if(gameState.IsGameEnded)
             {
-                if(!gameState.TryGetPlayerWithMostScore(out var winner, out _))
+                Debug.LogWarning($"Itteration Ended in {i} moves");
+                if (!gameState.TryGetPlayerWithMostScore(out var winner, out _))
                 {
-                    return 0.5f; //DRAW
+                    return 0f; //DRAW
                 }
 
-                return winner == player ? 1 : 0;
+                return winner == player ? 1 : -1;
             }
 
             var currentPlayer = gameState.TurnPlayer;
@@ -96,7 +97,7 @@ public class MctsChoiceHandler : IChoiceHandler
             //}
         }
 
-        Debug.LogError($"Cannot finish game in {99999} moves");
+        Debug.LogError($"Cannot finish game in {MaxLookupMoves} moves");
         return 0;
     }
 }

@@ -10,7 +10,7 @@ public class CellInfluenceContainer
 
     public CellInfluenceContainer(CellInfluenceContainer influenceContainer, CloneContainer cloneContainer)
     {
-        foreach (var influenceCopyPair in _influences)
+        foreach (var influenceCopyPair in influenceContainer._influences)
         {
             var clonePlayer = cloneContainer.GetCloneForOriginal(influenceCopyPair.Key);
             _influences[clonePlayer] = influenceCopyPair.Value;
