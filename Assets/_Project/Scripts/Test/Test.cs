@@ -26,7 +26,8 @@ public class Test : MonoBehaviour
         var gameState = new GameState(boardState, players);
         gameState.onGameEnded += OnGameEnded;
         //Ai
-        var choiceHandler = new RandomChoiceHandler();
+        //var choiceHandler = new RandomChoiceHandler();
+        var choiceHandler = new MctsChoiceHandler();
 
         //Test itself
         //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));

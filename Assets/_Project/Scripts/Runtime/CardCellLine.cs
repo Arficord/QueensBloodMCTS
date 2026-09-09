@@ -18,7 +18,7 @@ public class CardCellLine
     public CardCellLine(CardCellLine cloneTarget, CloneContainer cloneContainer)
     {
         var cells = cloneTarget.Cells;
-        _cells = new CardCell[_cells.Length];
+        _cells = new CardCell[cells.Length];
 
         for (int i = 0; i < cells.Length; i++)
         {

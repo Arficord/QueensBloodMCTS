@@ -22,7 +22,7 @@ public class BoardState
         var lines = cloneTarget.Lines;
         _lines = new CardCellLine[lines.Length];
 
-        for (int i = 0; i <= lines.Length; i++)
+        for (int i = 0; i < lines.Length; i++)
         {
             _lines[i] = new CardCellLine(lines[i], cloneContainer);
         }

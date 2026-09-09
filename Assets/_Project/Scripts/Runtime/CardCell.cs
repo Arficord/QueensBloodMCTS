@@ -19,6 +19,9 @@ public class CardCell
     {
         _position = cardCell.Position;
         _influenceContainer = new CellInfluenceContainer(cardCell._influenceContainer, cloneContainer);
-        _card = new Card(cardCell.Card, cloneContainer);
+        if(cardCell.Card != null)
+        {
+            _card = new Card(cardCell.Card, cloneContainer);
+        }
     }
 }
