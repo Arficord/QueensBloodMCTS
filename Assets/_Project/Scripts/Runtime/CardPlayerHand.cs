@@ -51,9 +51,8 @@ public class CardPlayerHand
         for (int i = 0; i < _cards.Count; i++)
         {
             var card = _cards[i];
-            var awailableCardMoves = card.GetAwailablePlayMoves(card, gameState);
 
-            if (awailableCardMoves != null && awailableCardMoves.Count != 0)
+            if (card.CanBePlayed(card, gameState))
             {
                 playableCards.Add(card);
             }

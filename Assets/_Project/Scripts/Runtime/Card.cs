@@ -29,6 +29,11 @@ public class Card
         _owner = cloneContainer.GetCloneForOriginal(_owner);
     }
 
+    public bool CanBePlayed(Card card, GameState gameState)
+    {
+        return _logic.CanBePlayed(card, gameState);
+    }
+
     public List<GameCommand> GetAwailablePlayMoves(Card card, GameState gameState)
     {
         return _logic.GetAwailablePlayMoves(card, gameState);
