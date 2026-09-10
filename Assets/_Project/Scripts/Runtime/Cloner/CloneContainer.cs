@@ -6,6 +6,11 @@ public class CloneContainer
 
     public CardPlayer GetCloneForOriginal(CardPlayer clone)
     {
+        if(clone == null)
+        {
+            return null;
+        }
+
         return originalToClonePair[clone];
     }
 

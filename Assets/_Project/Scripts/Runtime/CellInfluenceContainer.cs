@@ -4,17 +4,26 @@ public class CellInfluenceContainer
 {
     private Dictionary<CardPlayer, int> _influences = new Dictionary<CardPlayer, int>();
 
+    private CardPlayer _leaderPlayer;
+    private int _leaderInfluence;
+
+    public CardPlayer LeaderPlayer => _leaderPlayer;
+    public int LeaderInfluence => _leaderInfluence;
+
     public CellInfluenceContainer()
     {
     }
 
-    public CellInfluenceContainer(CellInfluenceContainer influenceContainer, CloneContainer cloneContainer)
+    public CellInfluenceContainer(CellInfluenceContainer cloneTarget, CloneContainer cloneContainer)
     {
-        foreach (var influenceCopyPair in influenceContainer._influences)
+        foreach (var influenceCopyPair in cloneTarget._influences)
         {
             var clonePlayer = cloneContainer.GetCloneForOriginal(influenceCopyPair.Key);
             _influences[clonePlayer] = influenceCopyPair.Value;
         }
+
+        _leaderPlayer = cloneContainer.GetCloneForOriginal(cloneTarget.LeaderPlayer);
+        _leaderInfluence = cloneTarget.LeaderInfluence;
     }
 
     public void ChangeInfluenceBy(CardPlayer player, int amount)
@@ -25,9 +34,11 @@ public class CellInfluenceContainer
         }
 
         _influences[player] = currentInfluence + amount;
+
+        TryGetPlayerWithMostInfluence(out _leaderPlayer, out _leaderInfluence);
     }
 
-    public bool GetPlayerWithMostInfluence(out CardPlayer player, out int influence)
+    private bool TryGetPlayerWithMostInfluence(out CardPlayer player, out int influence)
     {
         player = null;
         var influenceMax = 0; 

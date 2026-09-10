@@ -94,17 +94,20 @@ public class CardLogic_Unit : CardLogic
             return false;
         }
 
-        if (!cell.InfluenceContainer.GetPlayerWithMostInfluence(out var influencePlayer, out var influenceAmount))
+        var influenceContainer = cell.InfluenceContainer;
+        var leaderPlayer = influenceContainer.LeaderPlayer;
+
+        if (leaderPlayer == null)
         {
             return false;
         }
 
-        if (influencePlayer != player)
+        if (leaderPlayer != player)
         {
             return false;
         }
 
-        if (requiredOccupation > influenceAmount)
+        if (requiredOccupation > influenceContainer.LeaderInfluence)
         {
             return false;
         }
