@@ -32,8 +32,7 @@ public class GameCommand_PlayCard : GameCommand
 
     public override GameCommand CloneForState(GameState gameState, CloneContainer cloneContainer)
     {
-        Debug.LogError("DO not clone the card");
-        var card = new Card(_card, cloneContainer);
+        var card = cloneContainer.GetCloneForOriginalCard(_card);
         var clone = new GameCommand_PlayCard(card, gameState);
         return clone;
     }

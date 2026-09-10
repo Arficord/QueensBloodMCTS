@@ -23,8 +23,7 @@ public class GameCommand_PlaceUnitFromHand : GameCommand
 
     public override GameCommand CloneForState(GameState gameState, CloneContainer cloneContainer)
     {
-        Debug.LogError("DO not clone the card");
-        var card = new Card(_card, cloneContainer);
+        var card = cloneContainer.GetCloneForOriginalCard(_card);
         var boardState = gameState.BoardState;
         var pos = _placementCell.Position;
         var placementCell = boardState.Lines[pos.y].Cells[pos.x];

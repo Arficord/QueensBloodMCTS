@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 public class CloneContainer
 {
-    private Dictionary<CardPlayer, CardPlayer> originalToClonePair = new();
+    private Dictionary<CardPlayer, CardPlayer> originalToClonePlayerPair = new();
+    private Dictionary<Card, Card> originalToCloneCardPair = new();
 
     public CardPlayer GetCloneForOriginal(CardPlayer clone)
     {
@@ -11,11 +12,40 @@ public class CloneContainer
             return null;
         }
 
-        return originalToClonePair[clone];
+        return originalToClonePlayerPair[clone];
     }
 
     public void SetCloneForOriginal(CardPlayer original, CardPlayer clone)
     {
-        originalToClonePair[original] = clone;
+        originalToClonePlayerPair[original] = clone;
+
+        var originalHandCards = original.Hand.Cards;
+        var cloneHandCards = clone.Hand.Cards;
+        for(int i = 0; i < originalHandCards.Count; i++)
+        {
+            SetCloneForOriginalCard(originalHandCards[i], cloneHandCards[i]);
+        }
+
+        var originalDeckCards = original.Deck.Cards;
+        var cloneDeckCards = clone.Deck.Cards;
+        for (int i = 0; i < originalHandCards.Count; i++)
+        {
+            SetCloneForOriginalCard(originalDeckCards[i], cloneDeckCards[i]);
+        }
+    }
+    
+    public Card GetCloneForOriginalCard(Card clone)
+    {
+        if(clone == null)
+        {
+            return null;
+        }
+
+        return originalToCloneCardPair[clone];
+    }
+
+    public void SetCloneForOriginalCard(Card original, Card clone)
+    {
+        originalToCloneCardPair[original] = clone;
     }
 }
