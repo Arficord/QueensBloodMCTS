@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.Multiplayer.PlayMode;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Test : MonoBehaviour
 {
@@ -17,9 +15,9 @@ public class Test : MonoBehaviour
         //Init
         var players = new List<CardPlayer>();
 
-        var player0 = new CardPlayer("Player 0", Color.blue, false);
+        var player0 = new CardPlayer("Player 0", Color.blue, false, 0);
         players.Add(player0);
-        var player1 = new CardPlayer("Player 1", Color.red, true);
+        var player1 = new CardPlayer("Player 1", Color.red, true, 1);
         players.Add(player1);
 
         PopulateDeck(player0);
@@ -34,21 +32,6 @@ public class Test : MonoBehaviour
         //var choiceHandler = new RandomChoiceHandler();
         var mctsChoiceHandler = new MctsChoiceHandler();
         var randomChoiceHandler = new RandomChoiceHandler();
-
-        //Test itself
-        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-        //player0.Hand.AddCard(new Card(GetRandomCardData(), player0));
-
-        //var playCard = new Card(specificTestCard, player1);
-        //player1.Hand.AddCard(playCard);
-        //player1.Hand.AddCard(new Card(GetRandomCardData(), player1));
-
-
-        //var playCardMove = new GameCommand_PlayCard(playCard, gameState);
-        //playCardMove.Execute(randomChoiceHandler);
-
-        //gameVisual.Display(gameState);
 
         _playCoroutine = StartCoroutine(PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler));
     }
@@ -89,6 +72,7 @@ public class Test : MonoBehaviour
     {
         while (true)
         {
+            yield return new WaitForSeconds(5f);
             yield return new WaitForSeconds(1f);
             gameVisual.Display(gameState);
             yield return new WaitForSeconds(0.1f);
@@ -99,7 +83,12 @@ public class Test : MonoBehaviour
 
             if (playableCards.Count != 0)
             {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
                 var moveSelectionTask = handler.SelectMove(playableCards, gameState, currentPlayer);
+                watch.Stop();
+                var elapsedMs = watch.ElapsedMilliseconds;
+                Debug.Log($"JJJ: execution {elapsedMs * 0.001} # {elapsedMs}");
+
                 yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
                 var moveToPlay = moveSelectionTask.Result;
                 moveToPlay.Execute(handler);
@@ -112,6 +101,7 @@ public class Test : MonoBehaviour
 
             gameVisual.Display(gameState);
             gameState.EndTurn();
+            yield break;
         }
     }
 }

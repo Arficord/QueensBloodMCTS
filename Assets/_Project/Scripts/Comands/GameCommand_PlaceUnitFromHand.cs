@@ -1,6 +1,3 @@
-using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
-
 public class GameCommand_PlaceUnitFromHand : GameCommand
 {
     private Card _card;

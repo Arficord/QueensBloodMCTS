@@ -112,14 +112,14 @@ public class CardLogic_Unit : CardLogic
         }
 
         var influenceContainer = cell.InfluenceContainer;
-        var leaderPlayer = influenceContainer.LeaderPlayer;
+        var leaderPlayerIndex = influenceContainer.LeaderPlayerIndex;
 
-        if (leaderPlayer == null)
+        if (leaderPlayerIndex < 0)
         {
             return false;
         }
 
-        if (leaderPlayer != player)
+        if (leaderPlayerIndex != player.Index)
         {
             return false;
         }

@@ -1,9 +1,21 @@
+using System;
 using System.Collections.Generic;
 
 public class CloneContainer
 {
+    private CardPlayer[] clonePlayers;
     private Dictionary<CardPlayer, CardPlayer> originalToClonePlayerPair = new();
     private Dictionary<Card, Card> originalToCloneCardPair = new();
+
+    public void SetPlayers(CardPlayer[] players)
+    {
+        clonePlayers = players;
+    }
+
+    public CardPlayer GetClonePlayer(int index)
+    {
+        return clonePlayers[index];
+    }
 
     public CardPlayer GetCloneForOriginal(CardPlayer clone)
     {

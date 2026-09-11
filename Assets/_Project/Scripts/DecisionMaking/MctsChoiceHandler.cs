@@ -52,11 +52,11 @@ public class MctsChoiceHandler : IChoiceHandler
             var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
             gameResultSum += gameResult;
             games++;
-            Debug.Log($"{player.Title}: Mind Game [{games}] ended result: {gameResult}");
+            //Debug.Log($"{player.Title}: Mind Game [{games}] ended result: {gameResult}");
         }
 
         var successRate = gameResultSum / games;
-        Debug.Log($"{player.Title}: SuccessRate: {gameResultSum} / {games} = {successRate}");
+        //Debug.Log($"{player.Title}: SuccessRate: {gameResultSum} / {games} = {successRate}");
         return successRate;
     }
 
@@ -66,7 +66,7 @@ public class MctsChoiceHandler : IChoiceHandler
         {
             if(gameState.IsGameEnded)
             {
-                Debug.LogWarning($"Itteration Ended in {i} moves");
+                //Debug.LogWarning($"Itteration Ended in {i} moves");
                 if (!gameState.TryGetPlayerWithMostScore(out var winner, out _))
                 {
                     return 0f; //DRAW

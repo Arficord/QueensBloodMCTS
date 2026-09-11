@@ -99,12 +99,12 @@ public class BoardState
         {
             var line = _lines[i];
             var scoreContainer = line.ScoreContainer; ;
-            if (!scoreContainer.GetPlayerWithMostScore(out var lineWinner, out int lineScore))
+            if (!scoreContainer.GetPlayerWithMostScore(out var lineWinnerIndex, out int lineScore))
             {
                 continue;
             }
 
-            if(lineWinner != player)
+            if(lineWinnerIndex != player.Index)
             {
                 continue;
             }

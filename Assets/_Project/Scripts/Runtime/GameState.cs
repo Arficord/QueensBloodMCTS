@@ -24,9 +24,9 @@ public class GameState
 
     public GameState(GameState cloneTarget, out CloneContainer cloneContainer)
     {
-        cloneContainer = new CloneContainer();
         var players = cloneTarget.Players;
         _players = new List<CardPlayer>();
+        cloneContainer = new CloneContainer();
         for (int i = 0; i < players.Count; i++)
         {
             var player = players[i];
@@ -34,6 +34,7 @@ public class GameState
             _players.Add(clonePlayer);
             cloneContainer.SetCloneForOriginal(player, clonePlayer);
         }
+        cloneContainer.SetPlayers(_players.ToArray());
 
         _boardState = new BoardState(cloneTarget.BoardState, cloneContainer);
         _turnPlayerIndex = cloneTarget._turnPlayerIndex;
