@@ -85,18 +85,20 @@ public class Test : MonoBehaviour
             {
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 var moveSelectionTask = handler.SelectMove(playableCards, gameState, currentPlayer);
+
+                yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
                 watch.Stop();
                 var elapsedMs = watch.ElapsedMilliseconds;
                 Debug.Log($"JJJ: execution {elapsedMs * 0.001} # {elapsedMs}");
-
-                yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
                 var moveToPlay = moveSelectionTask.Result;
-                moveToPlay.Execute(handler);
+                var executeTask = moveToPlay.Execute(handler);
+                yield return new WaitUntil(() => executeTask.IsCompleted);
             }
             else
             {
                 var passMove = new GameCommand_Pass(currentPlayer);
-                passMove.Execute(handler);
+                var executeTask = passMove.Execute(handler);
+                yield return new WaitUntil(() => executeTask.IsCompleted);
             }
 
             gameVisual.Display(gameState);

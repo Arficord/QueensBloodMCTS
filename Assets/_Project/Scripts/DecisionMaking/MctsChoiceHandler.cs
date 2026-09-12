@@ -11,8 +11,7 @@ public class MctsChoiceHandler : IChoiceHandler
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
-        var executeMove = GetMostSuccessfulMove(moves, gameState, player);
-        return Task.FromResult(executeMove);
+        return Task.Run(() => GetMostSuccessfulMove(moves, gameState, player));
     }
 
     private GameCommand GetMostSuccessfulMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
@@ -37,26 +36,27 @@ public class MctsChoiceHandler : IChoiceHandler
 
     private float GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player, int iterations)
     {
-        float games = 0;
-        float gameResultSum = 0;
+        long gameResultSumScaled = 0;
 
-
-        for (int i = 0; i < iterations; i++)
+        Parallel.For(0, iterations, () => 0.0, (i, state, localSum) =>
         {
             var gameStageClone = new GameState(gameState, out var cloneContainer);
             var moveClone = move.CloneForState(gameStageClone, cloneContainer);
             var playerClone = cloneContainer.GetCloneForOriginal(player);
 
-            moveClone.Execute(_internalChoiceHandler);
+            var execTask = moveClone.Execute(_internalChoiceHandler);
+            if (!execTask.IsCompleted) execTask.Wait();
+
             gameStageClone.EndTurn();
             var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-            gameResultSum += gameResult;
-            games++;
-            //Debug.Log($"{player.Title}: Mind Game [{games}] ended result: {gameResult}");
-        }
+            return localSum + gameResult;
+        },
+        localSum =>
+        {
+            System.Threading.Interlocked.Add(ref gameResultSumScaled, (long)(localSum * 1000));
+        });
 
-        var successRate = gameResultSum / games;
-        //Debug.Log($"{player.Title}: SuccessRate: {gameResultSum} / {games} = {successRate}");
+        var successRate = (float)((double)gameResultSumScaled / (iterations * 1000));
         return successRate;
     }
 
@@ -81,13 +81,15 @@ public class MctsChoiceHandler : IChoiceHandler
             if (playableCards.Count != 0)
             {
                 var moveSelectionTask = choiceHandler.SelectMove(playableCards, gameState, currentPlayer);
-                var moveToPlay = moveSelectionTask.Result;
-                moveToPlay.Execute(choiceHandler);
+                var moveToPlay = moveSelectionTask.IsCompleted ? moveSelectionTask.Result : moveSelectionTask.Result;
+                var execTask = moveToPlay.Execute(choiceHandler);
+                if (!execTask.IsCompleted) execTask.Wait();
             }
             else
             {
                 var passMove = new GameCommand_Pass(currentPlayer);
-                passMove.Execute(choiceHandler);
+                var execTask = passMove.Execute(choiceHandler);
+                if (!execTask.IsCompleted) execTask.Wait();
             }
 
             gameState.EndTurn();
