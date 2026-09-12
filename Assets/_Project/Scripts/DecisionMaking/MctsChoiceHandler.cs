@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -9,12 +11,17 @@ public class MctsChoiceHandler : IChoiceHandler
 
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
 
-    public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
+    public MctsChoiceHandler()
     {
-        return Task.Run(() => GetMostSuccessfulMove(moves, gameState, player));
+        //ThreadPool.SetMinThreads(Environment.ProcessorCount, Environment.ProcessorCount);
     }
 
-    private GameCommand GetMostSuccessfulMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
+    public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
+    {
+        return GetMostSuccessfulMove(moves, gameState, player);
+    }
+
+    private async Task<GameCommand> GetMostSuccessfulMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
         GameCommand bestMove = null;
         var bestSuccessRate = float.NegativeInfinity;
@@ -22,7 +29,7 @@ public class MctsChoiceHandler : IChoiceHandler
         for (int i = 0; i < moves.Count; i++)
         {
             var move = moves[i];
-            var successRate = GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
+            var successRate = await GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
 
             if(successRate > bestSuccessRate)
             {
@@ -34,31 +41,75 @@ public class MctsChoiceHandler : IChoiceHandler
         return bestMove;
     }
 
-    private float GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player, int iterations)
+    private async Task<float> GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player, int iterations)
     {
-        long gameResultSumScaled = 0;
-
-        Parallel.For(0, iterations, () => 0.0, (i, state, localSum) =>
+        return await Task.Run(() =>
         {
-            var gameStageClone = new GameState(gameState, out var cloneContainer);
-            var moveClone = move.CloneForState(gameStageClone, cloneContainer);
-            var playerClone = cloneContainer.GetCloneForOriginal(player);
+            float gameResultSum = 0;
 
-            var execTask = moveClone.Execute(_internalChoiceHandler);
-            if (!execTask.IsCompleted) execTask.Wait();
+            object lockObj = new object();
+            var options = new ParallelOptions { MaxDegreeOfParallelism = 3 };
+            var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
+            {
+                var gameStageClone = new GameState(gameState, out var cloneContainer);
+                var moveClone = move.CloneForState(gameStageClone, cloneContainer);
+                var playerClone = cloneContainer.GetCloneForOriginal(player);
 
-            gameStageClone.EndTurn();
-            var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-            return localSum + gameResult;
-        },
-        localSum =>
-        {
-            System.Threading.Interlocked.Add(ref gameResultSumScaled, (long)(localSum * 1000));
+                moveClone.Execute(_internalChoiceHandler);
+                gameStageClone.EndTurn();
+                var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
+                return gameResult;
+            }, localSum =>
+            {
+                lock (lockObj)
+                    gameResultSum += localSum;
+            });
+
+            return gameResultSum / iterations;
         });
 
-        var successRate = (float)((double)gameResultSumScaled / (iterations * 1000));
-        return successRate;
-    }
+        //Parallel
+        //float gameResultSum = 0;
+
+        //object lockObj = new object();
+        //var options = new ParallelOptions { MaxDegreeOfParallelism = 3 };
+        //var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
+        //{
+        //    var gameStageClone = new GameState(gameState, out var cloneContainer);
+        //    var moveClone = move.CloneForState(gameStageClone, cloneContainer);
+        //    var playerClone = cloneContainer.GetCloneForOriginal(player);
+
+        //    moveClone.Execute(_internalChoiceHandler);
+        //    gameStageClone.EndTurn();
+        //    var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
+        //    return gameResult;
+        //}, localSum =>
+        //{
+        //    lock (lockObj)
+        //        gameResultSum += localSum;
+        //});
+
+        //var successRate = gameResultSum / iterations;
+        //return Task.FromResult(successRate);
+
+        //Non-parallel:
+        //float gameResultSum = 0;
+
+        //for (int i = 0; i < iterations; i++)
+        //{
+        //    var gameStageClone = new GameState(gameState, out var cloneContainer);
+        //    var moveClone = move.CloneForState(gameStageClone, cloneContainer);
+        //    var playerClone = cloneContainer.GetCloneForOriginal(player);
+
+        //    moveClone.Execute(_internalChoiceHandler);
+        //    gameStageClone.EndTurn();
+        //    var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
+        //    gameResultSum += gameResult;
+        //}
+
+        //var successRate = gameResultSum / iterations;
+        //return Task.FromResult(successRate);
+        }
 
     private float PlayFullGame(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
     {
