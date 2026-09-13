@@ -1,14 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 public class Test : MonoBehaviour
 {
     [SerializeField] private GameVisual gameVisual;
     [SerializeField] private CardData specificTestCard;
+    [SerializeField] private List<CardPlayerDeck> testDecks = new List<CardPlayerDeck>();
     [SerializeField] private List<CardData> testCard = new List<CardData>();
 
+    private const int DECK_SIZE = 15;
+    private const int HAND_SIZE = 5;
     private Coroutine _playCoroutine;
 
     private void Awake()
@@ -16,9 +18,28 @@ public class Test : MonoBehaviour
         _playCoroutine = StartCoroutine(PlayMultipleGames());
     }
 
+    private void PopulateDeck(CardPlayer player0, CardPlayer player1, DeckData deck)
+    {
+        var cards = deck.Cards;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            var cardData = cards[i];
+            var playCard0 = new Card(cardData, player0);
+            player0.Deck.AddCard(playCard0);
+            var playCard1 = new Card(cardData, player1);
+            player1.Deck.AddCard(playCard1);
+        }
+
+        for (int i = 0; i < 5; i++)
+        {
+            player0.TakeCardFromDeck();
+            player1.TakeCardFromDeck();
+        }
+    }
+
     private void PopulateDeck(CardPlayer player0, CardPlayer player1)
     {
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < DECK_SIZE; i++)
         {
             var cardData = GetRandomCardData();
             var playCard0 = new Card(cardData, player0);
@@ -36,14 +57,14 @@ public class Test : MonoBehaviour
 
     private void PopulateDeck(CardPlayer player)
     {
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < DECK_SIZE; i++)
         {
             var playCard = new Card(GetRandomCardData(), player);
             //var playCard = new Card(specificTestCard, player);
             player.Deck.AddCard(playCard);
         }
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < HAND_SIZE; i++)
         {
             player.TakeCardFromDeck();
         }
@@ -69,7 +90,7 @@ public class Test : MonoBehaviour
     private IEnumerator PlayMultipleGames()
     {
         var fullExecution = System.Diagnostics.Stopwatch.StartNew();
-        var iterations = 50;
+        var iterations = 100;
         var wins = 0;
         for (int i = 0; i < iterations; i++)
         {

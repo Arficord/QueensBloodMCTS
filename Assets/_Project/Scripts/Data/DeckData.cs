@@ -6,4 +6,7 @@ public class DeckData : ScriptableObject
 {
     [SerializeField] private string title;
     [SerializeField] private List<CardData> cards;
+
+    public string Title => title;
+    public List<CardData> Cards => cards;
 }

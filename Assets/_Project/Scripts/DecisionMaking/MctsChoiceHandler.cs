@@ -1,12 +1,10 @@
-using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
 public class MctsChoiceHandler : IChoiceHandler
 {
-    private const int ProbabilityCheckMoveItterations = 1000;
+    private const int ProbabilityCheckMoveItterations = 100;
     private const int MaxLookupMoves = 100;
 
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
