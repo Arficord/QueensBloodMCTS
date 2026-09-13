@@ -1,14 +1,18 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using UnityEngine;
 
 public class RandomChoiceHandler : IChoiceHandler
 {
+    [ThreadStatic]
+    private static Random _threadRandom;
+
+    private static Random RandomInstance => _threadRandom ??= new Random(Environment.TickCount ^ System.Threading.Thread.CurrentThread.ManagedThreadId);
+
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
-        Debug.LogWarning("Command is currently choosing move randomly");
-        var executeMove = moves[Random.Range(0, moves.Count)];
-
+        var executeMove = moves[RandomInstance.Next(0, moves.Count)];
         return Task.FromResult(executeMove);
     }
 }
+

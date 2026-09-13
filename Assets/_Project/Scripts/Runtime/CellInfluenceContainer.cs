@@ -2,36 +2,57 @@ using System.Collections.Generic;
 
 public class CellInfluenceContainer
 {
-    private Dictionary<CardPlayer, int> _influences = new Dictionary<CardPlayer, int>();
+    private int[] _influences;
+
+    private int _leaderPlayerIndex;
+    private int _leaderInfluence;
+
+    public int LeaderPlayerIndex => _leaderPlayerIndex;
+    public int LeaderInfluence => _leaderInfluence;
+
+    public CellInfluenceContainer()
+    {
+        _influences = new int[2];
+    }
+
+    public CellInfluenceContainer(CellInfluenceContainer cloneTarget, CloneContainer cloneContainer)
+    {
+        var cloneInfluences = cloneTarget._influences;
+
+        _influences = new int[cloneInfluences.Length];
+        for (int i = 0; i < cloneInfluences.Length; i++)
+        {
+            _influences[i] = cloneInfluences[i];
+        }
+
+        _leaderPlayerIndex = cloneTarget.LeaderPlayerIndex;
+        _leaderInfluence = cloneTarget.LeaderInfluence;
+    }
 
     public void ChangeInfluenceBy(CardPlayer player, int amount)
     {
-        if (!_influences.TryGetValue(player, out int currentInfluence))
-        {
-            currentInfluence = 0;
-        }
+        _influences[player.Index] += amount;
 
-        _influences[player] = currentInfluence + amount;
+        TryGetPlayerWithMostInfluence(out _leaderPlayerIndex, out _leaderInfluence);
     }
 
-    public bool GetPlayerWithMostInfluence(out CardPlayer player, out int influence)
+    private bool TryGetPlayerWithMostInfluence(out int leaderIndex, out int influence)
     {
-        player = null;
+        leaderIndex = -1;
         var influenceMax = 0; 
         var influenceSum = 0; 
         var influencers = 0;
 
-        foreach (var item in _influences)
+        for (int i = 0; i < _influences.Length; i++)
         {
             influencers++;
-            var itemInfluence = item.Value;
-            var itemPlayer = item.Key;
+            var itemInfluence = _influences[i];
 
             influenceSum += itemInfluence;
             if (itemInfluence > influenceMax)
             {
                 influenceMax = itemInfluence;
-                player = itemPlayer;
+                leaderIndex = i;
             }
         }
 
@@ -44,7 +65,7 @@ public class CellInfluenceContainer
 
         if(influence == 0)
         {
-            player = null;
+            leaderIndex = -1;
             return false;
         }
 

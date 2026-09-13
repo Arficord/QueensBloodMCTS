@@ -1,22 +1,44 @@
 using System;
 using System.Collections.Generic;
-using Unity.Multiplayer.PlayMode;
 
 public class GameState
 {
     private BoardState _boardState;
     private List<CardPlayer> _players;
     private int _turnPlayerIndex;
+    private bool _gameEnded;
 
     public Action<CardPlayer> onGameEnded;
     public BoardState BoardState => _boardState;
     public List<CardPlayer> Players => _players;
+    public int TurnPlayerIndex => _turnPlayerIndex;
     public CardPlayer TurnPlayer => _players[_turnPlayerIndex];
+    public bool IsGameEnded => _gameEnded;
+
 
     public GameState(BoardState boardState, List<CardPlayer> players)
     {
         _boardState = boardState;
         _players = players;
+    }
+
+    public GameState(GameState cloneTarget, out CloneContainer cloneContainer)
+    {
+        var players = cloneTarget.Players;
+        _players = new List<CardPlayer>();
+        cloneContainer = new CloneContainer();
+        for (int i = 0; i < players.Count; i++)
+        {
+            var player = players[i];
+            var clonePlayer = new CardPlayer(player);
+            _players.Add(clonePlayer);
+            cloneContainer.SetCloneForOriginal(player, clonePlayer);
+        }
+        cloneContainer.SetPlayers(_players.ToArray());
+
+        _boardState = new BoardState(cloneTarget.BoardState, cloneContainer);
+        _turnPlayerIndex = cloneTarget._turnPlayerIndex;
+        _gameEnded = cloneTarget._gameEnded;
     }
 
     public bool TryGetPlayerWithMostScore(out CardPlayer player, out int score)
@@ -62,7 +84,10 @@ public class GameState
 
         _turnPlayerIndex++;
         _turnPlayerIndex %= _players.Count;
-        TurnPlayer.Passed = false;
+
+        var turnPlayer = TurnPlayer;
+        turnPlayer.Passed = false;
+        turnPlayer.OnTurnStarted();
     }
 
     private void EndGame()
@@ -71,6 +96,8 @@ public class GameState
         {
             //Draw
         }
+
+        _gameEnded = true;
         onGameEnded?.Invoke(winner);
     }
 

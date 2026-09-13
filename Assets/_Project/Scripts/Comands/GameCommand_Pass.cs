@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class GameCommand_Pass : GameCommand
@@ -9,9 +10,16 @@ public class GameCommand_Pass : GameCommand
         _player = player;
     }
 
-    public override void Execute(IChoiceHandler choiceHandler)
+    public override Task Execute(IChoiceHandler choiceHandler)
     {
         _player.Passed = true;
-        Debug.Log($"Passed: {_player.Title}");
+        return Task.CompletedTask;
+    }
+
+    public override GameCommand CloneForState(GameState gameState, CloneContainer cloneContainer)
+    {
+        var player = cloneContainer.GetCloneForOriginal(_player);
+        var clone = new GameCommand_Pass(player);
+        return clone;
     }
 }

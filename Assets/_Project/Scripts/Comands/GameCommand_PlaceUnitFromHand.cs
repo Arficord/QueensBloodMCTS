@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+
 public class GameCommand_PlaceUnitFromHand : GameCommand
 {
     private Card _card;
@@ -11,10 +13,21 @@ public class GameCommand_PlaceUnitFromHand : GameCommand
         _boardState = boardState;
     }
 
-    public override void Execute(IChoiceHandler choiceHandler)
+    public override Task Execute(IChoiceHandler choiceHandler)
     {
         _placementCell.Card = _card;
         var logic = _card.Logic as CardLogic_Unit;
         logic.OnCardPlaced(_boardState, _card, _placementCell.Position.x, _placementCell.Position.y);
+        return Task.CompletedTask;
+    }
+
+    public override GameCommand CloneForState(GameState gameState, CloneContainer cloneContainer)
+    {
+        var card = cloneContainer.GetCloneForOriginalCard(_card);
+        var boardState = gameState.BoardState;
+        var pos = _placementCell.Position;
+        var placementCell = boardState.Lines[pos.y].Cells[pos.x];
+        var clone = new GameCommand_PlaceUnitFromHand(card, placementCell, boardState);
+        return clone;
     }
 }

@@ -1,39 +1,46 @@
 using System.Collections.Generic;
-using UnityEngine;
 
-public class LineScoreContainer : MonoBehaviour
+public class LineScoreContainer
 {
-    private Dictionary<CardPlayer, int> _scores = new Dictionary<CardPlayer, int>();
+    private int[] _scores;
+
+    public LineScoreContainer()
+    {
+        _scores = new int[2];
+    }
+
+    public LineScoreContainer(LineScoreContainer scoreContainer, CloneContainer cloneContainer)
+    {
+        var copyScores = scoreContainer._scores;
+        _scores = new int[copyScores.Length];
+
+        for (int i = 0; i < scoreContainer._scores.Length; i++)
+        {
+            int copyScore = scoreContainer._scores[i];
+            var clonePlayer = cloneContainer.GetClonePlayer(i);
+            _scores[clonePlayer.Index] = copyScore;
+        }
+    }
 
     public int GetPlayerScore(CardPlayer player)
     {
-        if (_scores.TryGetValue(player, out int score))
-        {
-            return score;
-        }
-        return 0;
+        return _scores[player.Index];
     }
 
     public void ChangeScoreBy(CardPlayer player, int amount)
     {
-        if (!_scores.TryGetValue(player, out int currentInfluence))
-        {
-            currentInfluence = 0;
-        }
-
-        _scores[player] = currentInfluence + amount;
+        _scores[player.Index] += amount;
     }
 
-    public bool GetPlayerWithMostScore(out CardPlayer player, out int score)
+    public bool GetPlayerWithMostScore(out int playerId, out int score)
     {
-        player = null;
+        playerId = -1;
         var scoreMax = 0;
         var multipleMaxScores = false;
 
-        foreach (var item in _scores)
+        for (int i = 0; i < _scores.Length; i++)
         {
-            var itemScore = item.Value;
-            var itemPlayer = item.Key;
+            var itemScore = _scores[i];
 
             if(itemScore == scoreMax)
             {
@@ -44,17 +51,18 @@ public class LineScoreContainer : MonoBehaviour
             if (itemScore > scoreMax)
             {
                 scoreMax = itemScore;
-                player = itemPlayer;
+                playerId = i;
                 multipleMaxScores = false;
             }
         }
 
+        score = scoreMax;
+
         if(multipleMaxScores)
         {
-            player = null;
+            return false;
         }
 
-        score = scoreMax;
-        return player != null;
+        return playerId != -1;
     }
 }

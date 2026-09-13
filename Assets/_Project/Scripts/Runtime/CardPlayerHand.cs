@@ -4,6 +4,21 @@ public class CardPlayerHand
 {
     private List<Card> _cards = new List<Card>();
 
+    public CardPlayerHand()
+    {
+    }
+
+    public CardPlayerHand(CardPlayerHand copyTarget)
+    {
+        _cards = new List<Card>();
+
+        var cards = copyTarget.Cards;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            _cards.Add(new Card(cards[i]));
+        }
+    }
+
     public List<Card> Cards => _cards;
 
     public void AddCard(Card card)
@@ -36,9 +51,8 @@ public class CardPlayerHand
         for (int i = 0; i < _cards.Count; i++)
         {
             var card = _cards[i];
-            var awailableCardMoves = card.GetAwailablePlayMoves(card, gameState);
 
-            if (awailableCardMoves != null && awailableCardMoves.Count != 0)
+            if (card.CanBePlayed(card, gameState))
             {
                 playableCards.Add(card);
             }

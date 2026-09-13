@@ -16,7 +16,24 @@ public class CardLogic_Unit : CardLogic
 
     public override bool CanBePlayed(Card card, GameState gameState)
     {
-        return GetAwailablePlayMoves(card, gameState).Count > 0;
+        var owner = card.Owner;
+        var lines = gameState.BoardState.Lines;
+        for (var lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+        {
+            var cells = lines[lineIndex].Cells;
+            for (var cellIndex = 0; cellIndex < cells.Length; cellIndex++)
+            {
+                var cell = cells[cellIndex];
+                if (!IsCellValidPlacement(owner, cell))
+                {
+                    continue;
+                }
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public override List<GameCommand> GetAwailablePlayMoves(Card card, GameState gameState)
@@ -94,17 +111,20 @@ public class CardLogic_Unit : CardLogic
             return false;
         }
 
-        if (!cell.InfluenceContainer.GetPlayerWithMostInfluence(out var influencePlayer, out var influenceAmount))
+        var influenceContainer = cell.InfluenceContainer;
+        var leaderPlayerIndex = influenceContainer.LeaderPlayerIndex;
+
+        if (leaderPlayerIndex < 0)
         {
             return false;
         }
 
-        if (influencePlayer != player)
+        if (leaderPlayerIndex != player.Index)
         {
             return false;
         }
 
-        if (requiredOccupation > influenceAmount)
+        if (requiredOccupation > influenceContainer.LeaderInfluence)
         {
             return false;
         }

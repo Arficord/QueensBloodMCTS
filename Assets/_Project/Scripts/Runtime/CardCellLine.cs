@@ -15,6 +15,19 @@ public class CardCellLine
         }
     }
 
+    public CardCellLine(CardCellLine cloneTarget, CloneContainer cloneContainer)
+    {
+        var cells = cloneTarget.Cells;
+        _cells = new CardCell[cells.Length];
+
+        for (int i = 0; i < cells.Length; i++)
+        {
+            _cells[i] = new CardCell(cells[i], cloneContainer);
+        }
+
+        _scoreContainer = new LineScoreContainer(_scoreContainer, cloneContainer);
+    }
+
     public CardCell GetCell(int x)
     {
         return _cells[x];
