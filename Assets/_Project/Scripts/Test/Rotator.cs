@@ -6,7 +6,7 @@ public class Rotator : MonoBehaviour
 
     void Update()
     {
-        var rotation = new Vector3(Time.time * 1f, Time.time * 2f, Time.time * 3f);
+        var rotation = new Vector3(Time.deltaTime * 1f, Time.deltaTime * 2f, Time.deltaTime * 3f);
         _transform.Rotate(rotation);
     }
 }

@@ -37,7 +37,7 @@ public class MctsChoiceHandler : IChoiceHandler
                 bestSuccessRate = successRate;
             }
         }
-        Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate");
+        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate");
         return bestMove;
     }
 
@@ -67,49 +67,7 @@ public class MctsChoiceHandler : IChoiceHandler
 
             return gameResultSum / iterations;
         });
-
-        //Parallel
-        //float gameResultSum = 0;
-
-        //object lockObj = new object();
-        //var options = new ParallelOptions { MaxDegreeOfParallelism = 3 };
-        //var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
-        //{
-        //    var gameStageClone = new GameState(gameState, out var cloneContainer);
-        //    var moveClone = move.CloneForState(gameStageClone, cloneContainer);
-        //    var playerClone = cloneContainer.GetCloneForOriginal(player);
-
-        //    moveClone.Execute(_internalChoiceHandler);
-        //    gameStageClone.EndTurn();
-        //    var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-        //    return gameResult;
-        //}, localSum =>
-        //{
-        //    lock (lockObj)
-        //        gameResultSum += localSum;
-        //});
-
-        //var successRate = gameResultSum / iterations;
-        //return Task.FromResult(successRate);
-
-        //Non-parallel:
-        //float gameResultSum = 0;
-
-        //for (int i = 0; i < iterations; i++)
-        //{
-        //    var gameStageClone = new GameState(gameState, out var cloneContainer);
-        //    var moveClone = move.CloneForState(gameStageClone, cloneContainer);
-        //    var playerClone = cloneContainer.GetCloneForOriginal(player);
-
-        //    moveClone.Execute(_internalChoiceHandler);
-        //    gameStageClone.EndTurn();
-        //    var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-        //    gameResultSum += gameResult;
-        //}
-
-        //var successRate = gameResultSum / iterations;
-        //return Task.FromResult(successRate);
-        }
+    }
 
     private float PlayFullGame(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)
     {
