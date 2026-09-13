@@ -6,7 +6,7 @@ public class Test : MonoBehaviour
 {
     [SerializeField] private GameVisual gameVisual;
     [SerializeField] private CardData specificTestCard;
-    [SerializeField] private List<CardPlayerDeck> testDecks = new List<CardPlayerDeck>();
+    [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
     [SerializeField] private List<CardData> testCard = new List<CardData>();
 
     private const int DECK_SIZE = 15;
@@ -23,7 +23,7 @@ public class Test : MonoBehaviour
         var cards = deck.Cards;
         for (int i = 0; i < cards.Count; i++)
         {
-            var cardData = cards[i];
+            var cardData = cards[^(i+1)];
             var playCard0 = new Card(cardData, player0);
             player0.Deck.AddCard(playCard0);
             var playCard1 = new Card(cardData, player1);
@@ -92,6 +92,8 @@ public class Test : MonoBehaviour
         var fullExecution = System.Diagnostics.Stopwatch.StartNew();
         var iterations = 100;
         var wins = 0;
+        var draws = 0;
+
         for (int i = 0; i < iterations; i++)
         {
             //Init
@@ -102,7 +104,7 @@ public class Test : MonoBehaviour
             var player1 = new CardPlayer("Player 1", Color.red, true, 1);
             players.Add(player1);
 
-            PopulateDeck(player0, player1);
+            PopulateDeck(player0, player1, testDecks[0]);
             //PopulateDeck(player0);
             //PopulateDeck(player1);
 
@@ -122,9 +124,13 @@ public class Test : MonoBehaviour
             if(gameState.TurnPlayerIndex == 0)
             {
                 wins++;
+            }            
+            if(gameState.TurnPlayerIndex == -1)
+            {
+                draws++;
             }
         }
-        Debug.Log($"Full exection of [{wins} / {iterations}] ({(((float)wins)/iterations).ToString("P1")}): takes {fullExecution.ElapsedMilliseconds * 0.001f}");
+        Debug.Log($"Full exection of [{wins}/{iterations}] ({(((float)wins)/iterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
     }
 
 
