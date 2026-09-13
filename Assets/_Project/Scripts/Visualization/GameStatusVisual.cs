@@ -12,6 +12,7 @@ public class GameStatusVisual : MonoBehaviour
     public void Display(GameState gameState)
     {
         Initialize(gameState);
+        winnerText.gameObject.SetActive(false);
         var players = gameState.Players;
         for (int i = 0; i < playerPassStatuses.Count; i++)
         {

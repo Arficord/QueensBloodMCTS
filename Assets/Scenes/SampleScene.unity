@@ -1686,6 +1686,7 @@ MonoBehaviour:
   specificTestCard: {fileID: 11400000, guid: 29012a488d090214b94712c8b0a5e6d3, type: 2}
   testDecks:
   - {fileID: 11400000, guid: 98c1cfc58926f1a4ab42a20171673c11, type: 2}
+  oneTestCard: {fileID: 11400000, guid: 29012a488d090214b94712c8b0a5e6d3, type: 2}
   testCard:
   - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
   - {fileID: 11400000, guid: 0bd8541fc90dc614085fc4f477298e98, type: 2}

@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class MctsChoiceHandler : IChoiceHandler
 {
-    private const int ProbabilityCheckMoveItterations = 100;
+    private const int ProbabilityCheckMoveItterations = 1000;
     private const int MaxLookupMoves = 100;
 
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
-
-    public MctsChoiceHandler()
-    {
-        //ThreadPool.SetMinThreads(Environment.ProcessorCount, Environment.ProcessorCount);
-    }
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
@@ -29,13 +24,15 @@ public class MctsChoiceHandler : IChoiceHandler
             var move = moves[i];
             var successRate = await GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
 
-            if(successRate > bestSuccessRate)
+            //Debug.Log($"- {player.Title}: Looking at move {i} with {successRate} rate. {move.GetDebugText()}");
+            if (successRate > bestSuccessRate)
             {
                 bestMove = move;
                 bestSuccessRate = successRate;
             }
         }
-        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate");
+
+        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
         return bestMove;
     }
 
@@ -56,11 +53,13 @@ public class MctsChoiceHandler : IChoiceHandler
                 moveClone.Execute(_internalChoiceHandler);
                 gameStageClone.EndTurn();
                 var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-                return gameResult;
+                return localSum + gameResult;
             }, localSum =>
             {
                 lock (lockObj)
+                {
                     gameResultSum += localSum;
+                }
             });
 
             return gameResultSum / iterations;

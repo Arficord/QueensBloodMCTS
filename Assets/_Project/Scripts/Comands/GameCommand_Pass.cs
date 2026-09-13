@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using UnityEngine;
 
 public class GameCommand_Pass : GameCommand
 {
@@ -21,5 +20,10 @@ public class GameCommand_Pass : GameCommand
         var player = cloneContainer.GetCloneForOriginal(_player);
         var clone = new GameCommand_Pass(player);
         return clone;
+    }
+
+    public override string GetDebugText()
+    {
+        return $"{_player.Title} [{_player.Index}] Pass";
     }
 }

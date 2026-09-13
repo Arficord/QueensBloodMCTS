@@ -10,7 +10,7 @@ public class PawnContainerVisual : MonoBehaviour
         var playerIndex = influenceContainer.LeaderPlayerIndex;
         var influence = influenceContainer.LeaderInfluence;
         var hasOwner = playerIndex > 0;
-        var color = hasOwner ? playerIndex == 1 ? Color.red : Color.blue : Color.white;
+        var color = hasOwner ? (playerIndex == 1 ? Color.red : Color.blue) : Color.white;
 
         for (int i = 0; i < pawnVisuals.Count; i++)
         {
