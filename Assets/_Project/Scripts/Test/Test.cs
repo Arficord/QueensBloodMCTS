@@ -9,7 +9,7 @@ public class Test : MonoBehaviour
     [SerializeField] private CardData specificTestCard;
     [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
     [SerializeField] private CardData oneTestCard;
-    [SerializeField] private List<CardData> testCard = new List<CardData>();
+    [SerializeField] private CardDatabase cardDatabase;
 
     private const int DECK_SIZE = 15;
     private const int HAND_SIZE = 5;
@@ -126,7 +126,8 @@ public class Test : MonoBehaviour
 
     private CardData GetRandomCardData()
     {
-        var cardData = testCard[Random.Range(0, testCard.Count)];
+        var cards = cardDatabase.Cards;
+        var cardData = cards[Random.Range(0, cards.Count)];
         return cardData;
     }
 
