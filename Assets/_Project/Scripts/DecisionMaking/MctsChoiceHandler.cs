@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -7,7 +8,13 @@ public class MctsChoiceHandler : IChoiceHandler
     private const int ProbabilityCheckMoveItterations = 1000;
     private const int MaxLookupMoves = 100;
 
+    private ImperfectionHelper _imperfectionHelper;
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
+
+    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper)
+    {
+        _imperfectionHelper = imperfectionHelper;
+    }
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
@@ -47,6 +54,8 @@ public class MctsChoiceHandler : IChoiceHandler
             var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
+                ImperfectionGameState(gameStageClone, player);
+
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
                 var playerClone = cloneContainer.GetCloneForOriginal(player);
 
@@ -64,6 +73,19 @@ public class MctsChoiceHandler : IChoiceHandler
 
             return gameResultSum / iterations;
         });
+    }
+
+    private void ImperfectionGameState(GameState gameStageClone, CardPlayer player)
+    {
+        foreach (var gameStatePlayer in gameStageClone.Players)
+        {
+            if (player == gameStatePlayer)
+            {
+                continue;
+            }
+
+            _imperfectionHelper.ImperfectionatePlayer(gameStatePlayer);
+        }
     }
 
     private float PlayFullGame(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)

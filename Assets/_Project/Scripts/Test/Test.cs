@@ -189,6 +189,8 @@ public class Test : MonoBehaviour
         var wins = 0;
         var draws = 0;
 
+        var imperfectionHelper = new ImperfectionHelper(cardDatabase);
+
         for (int i = 0; i < iterations; i++)
         {
             //Init
@@ -210,7 +212,7 @@ public class Test : MonoBehaviour
             gameState.onGameEnded += OnGameEnded;
             gameVisual.Display(gameState);
 
-            var mctsChoiceHandler = new MctsChoiceHandler();
+            var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper);
             var randomChoiceHandler = new RandomChoiceHandler();
 
             var gameWatch = System.Diagnostics.Stopwatch.StartNew();
@@ -235,10 +237,7 @@ public class Test : MonoBehaviour
     {
         while (true)
         {
-            //yield return new WaitForSeconds(5f);
-            //yield return new WaitForSeconds(1f);
             gameVisual.Display(gameState);
-            //yield return new WaitForSeconds(0.1f);
 
             var currentPlayer = gameState.TurnPlayer;
             var handler = gameState.TurnPlayerIndex == 0 ? choiceHandlerPlayer0 : choiceHandlerPlayer1;
