@@ -32,7 +32,7 @@ public class MctsChoiceHandler : IChoiceHandler
             var move = moves[i];
             var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
 
-            //Debug.Log($"- {player.Title}: Looking at move {i} with {successRate} rate. {move.GetDebugText()}");
+            Debug.Log($"- {player.Title}: Looking at move {i}/{moves.Count} with {successRate} rate. {move.GetDebugText()}");
             if (successRate > bestSuccessRate)
             {
                 bestMove = move;
@@ -40,7 +40,7 @@ public class MctsChoiceHandler : IChoiceHandler
             }
         }
 
-        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
+        Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
         return bestMove;
     }
 
@@ -55,7 +55,8 @@ public class MctsChoiceHandler : IChoiceHandler
             var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
-                ImperfectionGameState(gameStageClone, player);
+                //If want to imperfection remove comment
+                //ImperfectionGameState(gameStageClone, player);
 
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
                 var playerClone = cloneContainer.GetCloneForOriginal(player);

@@ -20,6 +20,7 @@ public class Test : MonoBehaviour
     private void Awake()
     {
         Application.runInBackground = true;
+        //PrepareTestBoardState();
         _playCoroutine = StartCoroutine(PlayMultipleGames());
     }
 
@@ -34,7 +35,37 @@ public class Test : MonoBehaviour
         var boardState = new BoardState(3, 5);
         boardState.SetDefaultInfluences(player0, player1);
         var gameState = new GameState(boardState, players);
-        PlaceTestCard(oneTestCard, player1, gameState, 2, 1);
+
+        var deck = testDecks[0];
+        var card_securityOfficer = deck.Cards[0];
+        var card_jUnitWeeper = deck.Cards[2];
+        var card_queenBee = deck.Cards[4];
+        var card_levrikon = deck.Cards[6];
+        var card_grasslandsWolf = deck.Cards[8];
+        var card_mu = deck.Cards[10];
+        var card_elphandunk = deck.Cards[12];
+        var card_magicPot = deck.Cards[14];
+
+        //00:29
+        PlaceTestCard(card_queenBee, player0, gameState, 0, 0);
+        PlaceTestCard(card_securityOfficer, player1, gameState, 4, 1);
+
+        PlaceTestCard(card_queenBee, player0, gameState, 0, 1);
+        PlaceTestCard(card_securityOfficer, player1, gameState, 4, 2);
+
+        PlaceTestCard(card_securityOfficer, player0, gameState, 1, 1);
+        PlaceTestCard(card_levrikon, player1, gameState, 3, 1);
+
+        PlaceTestCard(card_securityOfficer, player0, gameState, 1, 1);
+        PlaceTestCard(card_levrikon, player1, gameState, 3, 1);
+
+        PlaceTestCard(card_levrikon, player0, gameState, 1, 2);
+        PlaceTestCard(card_levrikon, player1, gameState, 2, 1);
+
+        //
+        PlaceTestCard(card_grasslandsWolf, player0, gameState, 1, 0);
+        PlaceTestCard(card_grasslandsWolf, player1, gameState, 3, 0);
+
         gameVisual.Display(gameState);
     }
 
@@ -111,7 +142,8 @@ public class Test : MonoBehaviour
             Debug.Log("Game Ended: DRAW");
             return;
         }
-        Debug.Log($"Game Ended: {player.Title} is a WINNER");
+
+        Debug.Log($"### Game Ended: {player.Title} is a WINNER ###");
     }
 
     private CardData GetRandomCardData()
@@ -216,9 +248,9 @@ public class Test : MonoBehaviour
             {
                 wins++;
             }            
-            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1}");
+            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1)).ToString("P1")}");
         }
-        Debug.Log($"Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
+        Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
     }
 
 
@@ -239,8 +271,8 @@ public class Test : MonoBehaviour
 
                 yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
                 moveWatch.Stop();
-                Debug.Log($"{currentPlayer.Title}: execution {moveWatch.ElapsedMilliseconds * 0.001}");
                 var moveToPlay = moveSelectionTask.Result;
+                Debug.Log($"{currentPlayer.Title}: execution {moveWatch.ElapsedMilliseconds * 0.001} - {moveToPlay.GetDebugText()}");
                 var executeTask = moveToPlay.Execute(handler);
                 yield return new WaitUntil(() => executeTask.IsCompleted);
             }

@@ -23,10 +23,29 @@ public class LineVisual : MonoBehaviour
 
     private void DisplayScore(LineScoreContainer scoreContainer, List<CardPlayer> players)
     {
+        var maxScoreIndex = -1;
+        var maxScore = int.MinValue;
         for (int i = 0; i < scoreLabels.Count; i++)
         {
             var score = scoreContainer.GetPlayerScore(players[i]);
+
+            if(score > maxScore)
+            {
+                maxScore = score;
+                maxScoreIndex = i;
+            }
+            else if( score == maxScore)
+            {
+                maxScoreIndex = -1;
+            }
+
             scoreLabels[i].text = score.ToString();
+            scoreLabels[i].color = Color.white;
+        }
+
+        if(maxScoreIndex >= 0)
+        {
+            scoreLabels[maxScoreIndex].color = players[maxScoreIndex].Color;
         }
     }
 }

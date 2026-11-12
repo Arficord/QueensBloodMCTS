@@ -98,7 +98,7 @@ public class BoardState
         for (int i = 0; i < _lines.Length; i++)
         {
             var line = _lines[i];
-            var scoreContainer = line.ScoreContainer; ;
+            var scoreContainer = line.ScoreContainer;
             if (!scoreContainer.GetPlayerWithMostScore(out var lineWinnerIndex, out int lineScore))
             {
                 continue;
