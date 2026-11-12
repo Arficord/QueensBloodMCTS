@@ -42,8 +42,8 @@ public class BoardState
         for (int i = 0; i < _lines.Length; i++)
         {
             var line = _lines[i];
-            line.Cells[0].InfluenceContainer.ChangeInfluenceBy(player0, 1);
-            line.Cells[^1].InfluenceContainer.ChangeInfluenceBy(player1, 1);
+            line.Cells[0].InfluenceContainer.SetInfluence(player0, 1);
+            line.Cells[^1].InfluenceContainer.SetInfluence(player1, 1);
         }
     }
 
@@ -78,7 +78,7 @@ public class BoardState
             return;
         }
 
-        line.GetCell(x).InfluenceContainer.ChangeInfluenceBy(player, change);
+        line.GetCell(x).InfluenceContainer.SetInfluence(player, change);
     }
 
     public void ChangeScore(CardPlayer owner, int y, int change)

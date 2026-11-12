@@ -8,7 +8,7 @@ public class PawnContainerVisual : MonoBehaviour
     public void UpdateInfluence(CellInfluenceContainer influenceContainer)
     {
         var playerIndex = influenceContainer.LeaderPlayerIndex;
-        var influence = influenceContainer.LeaderInfluence;
+        var influence = influenceContainer.CurrentInfluence;
         var hasOwner = playerIndex > 0;
         var color = hasOwner ? (playerIndex == 1 ? Color.red : Color.white) : Color.blue;
 

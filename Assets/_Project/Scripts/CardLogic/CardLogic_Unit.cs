@@ -124,7 +124,7 @@ public class CardLogic_Unit : CardLogic
             return false;
         }
 
-        if (requiredOccupation > influenceContainer.LeaderInfluence)
+        if (requiredOccupation > influenceContainer.CurrentInfluence)
         {
             return false;
         }
