@@ -5,15 +5,16 @@ using UnityEngine;
 
 public class MctsChoiceHandler : IChoiceHandler
 {
-    private const int ProbabilityCheckMoveItterations = 1000;
     private const int MaxLookupMoves = 100;
+    private int _probabilityCheckMoveItterations = 1000;
 
     private ImperfectionHelper _imperfectionHelper;
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
 
-    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper)
+    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper, int probabilityCheckMoveItterations = 1000)
     {
         _imperfectionHelper = imperfectionHelper;
+        _probabilityCheckMoveItterations = probabilityCheckMoveItterations;
     }
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
@@ -29,7 +30,7 @@ public class MctsChoiceHandler : IChoiceHandler
         for (int i = 0; i < moves.Count; i++)
         {
             var move = moves[i];
-            var successRate = await GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
+            var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
 
             //Debug.Log($"- {player.Title}: Looking at move {i} with {successRate} rate. {move.GetDebugText()}");
             if (successRate > bestSuccessRate)

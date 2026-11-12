@@ -53,17 +53,17 @@ public class CardLogic_Unit : CardLogic
 
     public void OnCardPlaced(BoardState boardState, Card card, int x, int y)
     {
-        ChangeInfluence(boardState, card, x, y, 1);
+        CapureInPosition(boardState, card, x, y);
         ChangeScore(boardState, card, x, y, power);
     }
 
     public void OnCardRemoved(BoardState boardState, Card card, int x, int y)
     {
-        ChangeInfluence(boardState, card, x, y, -1);
+        //ChangeInfluence(boardState, card, x, y, -1);
         ChangeScore(boardState, card, x, y, -power);
     }
 
-    private void ChangeInfluence(BoardState boardState, Card card, int x, int y, int change)
+    private void CapureInPosition(BoardState boardState, Card card, int x, int y)
     {
         var owner = card.Owner;
         var zone = occupationZone;
@@ -72,7 +72,7 @@ public class CardLogic_Unit : CardLogic
             zone = occupationZone.GetMirroredZoneHorizontal();
         }
 
-        boardState.ApplyInfluencePattern(owner, zone, x, y, change);
+        boardState.CapureInPosition(owner, zone, x, y);
     }
 
     private void ChangeScore(BoardState boardState, Card card, int x, int y, int change)
@@ -113,11 +113,6 @@ public class CardLogic_Unit : CardLogic
 
         var influenceContainer = cell.InfluenceContainer;
         var leaderPlayerIndex = influenceContainer.LeaderPlayerIndex;
-
-        if (leaderPlayerIndex < 0)
-        {
-            return false;
-        }
 
         if (leaderPlayerIndex != player.Index)
         {

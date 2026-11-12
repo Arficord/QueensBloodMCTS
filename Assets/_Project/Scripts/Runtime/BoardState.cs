@@ -47,7 +47,7 @@ public class BoardState
         }
     }
 
-    public void ApplyInfluencePattern(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)
+    public void CapureInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y)
     {
         for (int zoneX = 0; zoneX < zone.Width; zoneX++)
         {
@@ -58,13 +58,13 @@ public class BoardState
                     //ApplyInfluenceInPosition(player, zone, zoneX + x, zoneY + y, change);
                     var posX = x + zoneX - zone.Width/2;
                     var posY = y + zoneY - zone.Height/2;
-                    ApplyInfluenceInPosition(player, zone, posX, posY, change);
+                    ProceedCaptureInPosition(player, zone, posX, posY);
                 }
             }
         }
     }
 
-    public void ApplyInfluenceInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)
+    public void ProceedCaptureInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y)
     {
         if(y < 0 || y >= _lines.Length)
         {
@@ -78,7 +78,7 @@ public class BoardState
             return;
         }
 
-        line.GetCell(x).InfluenceContainer.SetInfluence(player, change);
+        line.GetCell(x).InfluenceContainer.ProceedCapture(player);
     }
 
     public void ChangeScore(CardPlayer owner, int y, int change)

@@ -10,6 +10,8 @@ public class Test : MonoBehaviour
     [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
     [SerializeField] private CardData oneTestCard;
     [SerializeField] private CardDatabase cardDatabase;
+    [SerializeField] private int testIterations = 500;
+    [SerializeField] private int probabilityCheckMoveIterations = 1000;
 
     private const int DECK_SIZE = 15;
     private const int HAND_SIZE = 5;
@@ -185,13 +187,12 @@ public class Test : MonoBehaviour
     private IEnumerator PlayMultipleGames()
     {
         var fullExecution = System.Diagnostics.Stopwatch.StartNew();
-        var iterations = 500;
         var wins = 0;
         var draws = 0;
 
         var imperfectionHelper = new ImperfectionHelper(cardDatabase);
 
-        for (int i = 0; i < iterations; i++)
+        for (int i = 0; i < testIterations; i++)
         {
             //Init
             var players = new List<CardPlayer>();
@@ -201,9 +202,9 @@ public class Test : MonoBehaviour
             var player1 = new CardPlayer("Player 1", Color.red, true, 1);
             players.Add(player1);
 
-            PopulateDeck(player0, player1, testDecks[0]);
-            //PopulateDeck(player0);
-            //PopulateDeck(player1);
+            //PopulateDeck(player0, player1, testDecks[0]);
+            PopulateDeck(player0);
+            PopulateDeck(player1);
 
             var boardState = new BoardState(3, 5);
             boardState.SetDefaultInfluences(player0, player1);
@@ -212,7 +213,7 @@ public class Test : MonoBehaviour
             gameState.onGameEnded += OnGameEnded;
             gameVisual.Display(gameState);
 
-            var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper);
+            var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper, probabilityCheckMoveIterations);
             var randomChoiceHandler = new RandomChoiceHandler();
 
             var gameWatch = System.Diagnostics.Stopwatch.StartNew();
@@ -229,7 +230,7 @@ public class Test : MonoBehaviour
             }            
             Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1}");
         }
-        Debug.Log($"Full exection of [{wins}/{iterations}] ({(((float)wins)/iterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
+        Debug.Log($"Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
     }
 
 
