@@ -16,14 +16,14 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
   - {fileID: 11400000, guid: ccc62232cf292be4ebffe0c6f81c2098, type: 2}
+  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
+  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
   - {fileID: 11400000, guid: f30a509c824cb124ba2103b4c9c50857, type: 2}
   - {fileID: 11400000, guid: f30a509c824cb124ba2103b4c9c50857, type: 2}
   - {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
   - {fileID: 11400000, guid: 5545d649dc130154dbc5d3f7b932b84f, type: 2}
   - {fileID: 11400000, guid: 613672370d18172489a945c0175be64a, type: 2}
   - {fileID: 11400000, guid: 613672370d18172489a945c0175be64a, type: 2}
-  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
-  - {fileID: 11400000, guid: 66e8922579f06464ea281fd97b405734, type: 2}
   - {fileID: 11400000, guid: f99803106bf03b746b1951473b2f5afe, type: 2}
   - {fileID: 11400000, guid: f99803106bf03b746b1951473b2f5afe, type: 2}
   - {fileID: 11400000, guid: 4e90871d40045f74bbf1709096b48419, type: 2}

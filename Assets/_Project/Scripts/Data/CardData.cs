@@ -4,6 +4,7 @@ using UnityEngine;
 public class CardData : ScriptableObject
 {
     [SerializeField] private string title;
+    [SpritePreview]
     [SerializeField] private Sprite cardSprite;
     [SerializeField] private FactionData faction;
     [SerializeReference][BaseClass] private CardLogic cardLogic;

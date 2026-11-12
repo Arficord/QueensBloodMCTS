@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f993d63207ddc04d8904037266be867, type: 3}
-  m_Name: CardData_017_Screamer
+  m_Name: CardData_028_Scrutineye
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  title: Zu
-  cardSprite: {fileID: 21300000, guid: e238338806b477b4e803a939417550ff, type: 3}
+  title: Scrutineye
+  cardSprite: {fileID: 21300000, guid: 0cbd9ee3da2f0354388d9f3ac71fdabb, type: 3}
   faction: {fileID: 11400000, guid: 56b5770b549c2d44bbe8912ad43e24c4, type: 2}
   cardLogic:
     rid: 774969253086101600
@@ -23,10 +23,22 @@ MonoBehaviour:
     - rid: 774969253086101600
       type: {class: CardLogic_Unit, ns: , asm: Assembly-CSharp}
       data:
-        requiredOccupation: 3
+        requiredOccupation: 1
         power: 1
         occupationZone:
           width: 5
           height: 5
-          flatMap: 00000000000001010100000100010000010101000000000000
-        abilities: []
+          flatMap: 00000100000000000000000000000000000000000000010000
+        abilities:
+        - rid: 774969322406412291
+    - rid: 774969322406412291
+      type: {class: UnitCardAbility_NeighborsPowerChange, ns: , asm: Assembly-CSharp}
+      data:
+        revertOnDeath: 1
+        affectAllies: 1
+        affectEnemies: 1
+        powerChange: 1
+        influenceZone:
+          width: 5
+          height: 5
+          flatMap: 00000000000000010000000000000000000100000000000000
