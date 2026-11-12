@@ -8,6 +8,7 @@ public class CellInfluenceContainer
 
     public CellInfluenceContainer()
     {
+        _leaderPlayerIndex = -1;
     }
 
     public CellInfluenceContainer(CellInfluenceContainer cloneTarget, CloneContainer cloneContainer)
@@ -24,10 +25,10 @@ public class CellInfluenceContainer
 
     public void ProceedCapture(CardPlayer player)
     {
-        if(_leaderPlayerIndex == player.Index)
+        //Unclaimed or the same
+        if(_leaderPlayerIndex < 0 || _leaderPlayerIndex == player.Index)
         {
             _currentInfluence++;
-            return;
         }
         _leaderPlayerIndex = player.Index;
     }

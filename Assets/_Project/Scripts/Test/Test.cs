@@ -23,41 +23,29 @@ public class Test : MonoBehaviour
         _playCoroutine = StartCoroutine(PlayMultipleGames());
     }
 
-    private void PrepareTestBoardState(CardPlayer player0, CardPlayer player1, GameState gameState)
+    private void PrepareTestBoardState()
     {
-        PlaceTestCard(oneTestCard, player0, gameState, 0, 0);
-        PlaceTestCard(oneTestCard, player0, gameState, 0, 1);
-        PlaceTestCard(oneTestCard, player0, gameState, 0, 2);
+        var players = new List<CardPlayer>();
+        var player0 = new CardPlayer("Player 0", Color.blue, false, 0);
+        players.Add(player0);
+        var player1 = new CardPlayer("Player 1", Color.red, true, 1);
+        players.Add(player1);
 
-        PlaceTestCard(oneTestCard, player0, gameState, 1, 0);
-        PlaceTestCard(oneTestCard, player0, gameState, 1, 1);
-        PlaceTestCard(oneTestCard, player0, gameState, 1, 2);
-
-        PlaceTestCard(oneTestCard, player0, gameState, 2, 0);
-        //empty
-        PlaceTestCard(oneTestCard, player0, gameState, 2, 2);
-
-        PlaceTestCard(oneTestCard, player1, gameState, 4, 0);
-        PlaceTestCard(oneTestCard, player1, gameState, 4, 1);
-        PlaceTestCard(oneTestCard, player1, gameState, 4, 2);
-
-        //PlaceTestCard(oneTestCard, player1, gameState, 3, 0);
-        //PlaceTestCard(oneTestCard, player1, gameState, 3, 1);
-        //PlaceTestCard(oneTestCard, player1, gameState, 3, 2);
+        var boardState = new BoardState(3, 5);
+        boardState.SetDefaultInfluences(player0, player1);
+        var gameState = new GameState(boardState, players);
+        PlaceTestCard(oneTestCard, player1, gameState, 2, 1);
+        gameVisual.Display(gameState);
     }
 
     private void PlaceTestCard(CardData cardData, CardPlayer player, GameState gameState, int x, int y)
     {
         var card = new Card(cardData, player);
-        player.Hand.AddCard(card);
-        var moves = player.Hand.GetCardPlayMoves(gameState);
-        if(moves == null || moves.Count == 0)
-        {
-            return;
-        }
-        var move = moves[^1];
-        var choiseHandler = new RandomChoiceHandler();
-        move.Execute(choiseHandler);
+        var unit = card.Logic as CardLogic_Unit;
+
+        var placement = gameState.BoardState.Lines[y].Cells[x];
+        placement.Card = card;
+        unit.OnCardPlaced(gameState.BoardState, card, x, y);
     }
 
     private void PopulateDeck(CardPlayer player0, CardPlayer player1, DeckData deck)
@@ -202,9 +190,9 @@ public class Test : MonoBehaviour
             var player1 = new CardPlayer("Player 1", Color.red, true, 1);
             players.Add(player1);
 
-            //PopulateDeck(player0, player1, testDecks[0]);
-            PopulateDeck(player0);
-            PopulateDeck(player1);
+            PopulateDeck(player0, player1, testDecks[0]);
+            //PopulateDeck(player0);
+            //PopulateDeck(player1);
 
             var boardState = new BoardState(3, 5);
             boardState.SetDefaultInfluences(player0, player1);
