@@ -40,7 +40,7 @@ public class CloneContainer
 
         var originalDeckCards = original.Deck.Cards;
         var cloneDeckCards = clone.Deck.Cards;
-        for (int i = 0; i < originalHandCards.Count; i++)
+        for (int i = 0; i < originalDeckCards.Count; i++)
         {
             SetCloneForOriginalCard(originalDeckCards[i], cloneDeckCards[i]);
         }

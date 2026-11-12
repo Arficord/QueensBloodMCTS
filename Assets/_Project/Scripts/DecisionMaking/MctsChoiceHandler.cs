@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -9,11 +8,12 @@ public class MctsChoiceHandler : IChoiceHandler
     private const int ProbabilityCheckMoveItterations = 1000;
     private const int MaxLookupMoves = 100;
 
+    private ImperfectionHelper _imperfectionHelper;
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
 
-    public MctsChoiceHandler()
+    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper)
     {
-        //ThreadPool.SetMinThreads(Environment.ProcessorCount, Environment.ProcessorCount);
+        _imperfectionHelper = imperfectionHelper;
     }
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
@@ -31,13 +31,15 @@ public class MctsChoiceHandler : IChoiceHandler
             var move = moves[i];
             var successRate = await GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
 
-            if(successRate > bestSuccessRate)
+            //Debug.Log($"- {player.Title}: Looking at move {i} with {successRate} rate. {move.GetDebugText()}");
+            if (successRate > bestSuccessRate)
             {
                 bestMove = move;
                 bestSuccessRate = successRate;
             }
         }
-        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate");
+
+        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
         return bestMove;
     }
 
@@ -52,21 +54,38 @@ public class MctsChoiceHandler : IChoiceHandler
             var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
+                ImperfectionGameState(gameStageClone, player);
+
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
                 var playerClone = cloneContainer.GetCloneForOriginal(player);
 
                 moveClone.Execute(_internalChoiceHandler);
                 gameStageClone.EndTurn();
                 var gameResult = PlayFullGame(gameStageClone, playerClone, _internalChoiceHandler);
-                return gameResult;
+                return localSum + gameResult;
             }, localSum =>
             {
                 lock (lockObj)
+                {
                     gameResultSum += localSum;
+                }
             });
 
             return gameResultSum / iterations;
         });
+    }
+
+    private void ImperfectionGameState(GameState gameStageClone, CardPlayer player)
+    {
+        foreach (var gameStatePlayer in gameStageClone.Players)
+        {
+            if (player == gameStatePlayer)
+            {
+                continue;
+            }
+
+            _imperfectionHelper.ImperfectionatePlayer(gameStatePlayer);
+        }
     }
 
     private float PlayFullGame(GameState gameState, CardPlayer player, IChoiceHandler choiceHandler)

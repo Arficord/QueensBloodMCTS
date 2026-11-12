@@ -62,7 +62,6 @@ public class CardPlayer: IEquatable<CardPlayer>
     {
         if (!_deck.TryTakeCard(out var card))
         {
-            Debug.LogWarning("Failed to get card from deck. But no specific logic added in that case");
             return;
         }
         _hand.AddCard(card);

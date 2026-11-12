@@ -54,4 +54,9 @@ public class GameCommand_PlayCard : GameCommand
         var clone = new GameCommand_PlayCard(card, gameState);
         return clone;
     }
+
+    public override string GetDebugText()
+    {
+        return $"{_card.Data.Title} going to be placed";
+    }
 }

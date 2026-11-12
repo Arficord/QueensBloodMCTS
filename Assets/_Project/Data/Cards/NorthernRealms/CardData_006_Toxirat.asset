@@ -37,7 +37,7 @@ MonoBehaviour:
         revertOnDeath: 0
         affectAllies: 1
         affectEnemies: 1
-        powerChange: 3
+        powerChange: -3
         influenceZone:
           width: 5
           height: 5

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f993d63207ddc04d8904037266be867, type: 3}
-  m_Name: CardData_023_Fleetwing
+  m_Name: CardData_144_Emerald Witch
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  title: Fleetwing
-  cardSprite: {fileID: 21300000, guid: 5b5433e804a16ee4898cad8adcca2b1e, type: 3}
+  title: Emerald Witch
+  cardSprite: {fileID: 21300000, guid: 9e9c562c3a983a74cbfd0fdfc65c3c06, type: 3}
   faction: {fileID: 11400000, guid: 56b5770b549c2d44bbe8912ad43e24c4, type: 2}
   cardLogic:
     rid: 774969253086101600
@@ -23,10 +23,22 @@ MonoBehaviour:
     - rid: 774969253086101600
       type: {class: CardLogic_Unit, ns: , asm: Assembly-CSharp}
       data:
-        requiredOccupation: 1
-        power: 1
+        requiredOccupation: 2
+        power: 2
         occupationZone:
           width: 5
           height: 5
-          flatMap: 01000000000001000000000000000000010000000100000000
-        abilities: []
+          flatMap: 00000000000000010000000100010000000100000000000000
+        abilities:
+        - rid: 2885243001420906573
+    - rid: 2885243001420906573
+      type: {class: UnitCardAbility_NeighborsPowerChange, ns: , asm: Assembly-CSharp}
+      data:
+        revertOnDeath: 1
+        affectAllies: 1
+        affectEnemies: 1
+        powerChange: 2
+        influenceZone:
+          width: 5
+          height: 5
+          flatMap: 00000100000001000100010000000100010001000000010000
