@@ -81,7 +81,7 @@ public class Test : MonoBehaviour
 
     private void PopulateDeck(CardPlayer player0, CardPlayer player1, DeckData deck)
     {
-        //PopulateDeck(player0, player1);
+        //PopulateRandomDeck(player0, player1);
         //return;
         var cards = deck.Cards;
         for (int i = 0; i < cards.Count; i++)
@@ -93,6 +93,9 @@ public class Test : MonoBehaviour
             player1.Deck.AddCard(playCard1);
         }
 
+        player0.Deck.Shuffle();
+        player1.Deck.Shuffle();
+
         for (int i = 0; i < 5; i++)
         {
             player0.TakeCardFromDeck();
@@ -100,17 +103,20 @@ public class Test : MonoBehaviour
         }
     }
 
-    private void PopulateDeck(CardPlayer player0, CardPlayer player1)
+    private void PopulateRandomDeck(CardPlayer player0, CardPlayer player1)
     {
         for (int i = 0; i < DECK_SIZE; i++)
         {
-            var cardData = oneTestCard;
-            //var cardData = GetRandomCardData();
+            //var cardData = oneTestCard;
+            var cardData = GetRandomCardData();
             var playCard0 = new Card(cardData, player0);
             player0.Deck.AddCard(playCard0);
             var playCard1 = new Card(cardData, player1);
             player1.Deck.AddCard(playCard1);
         }
+
+        player0.Deck.Shuffle();
+        player1.Deck.Shuffle();
 
         for (int i = 0; i < 5; i++)
         {
@@ -237,7 +243,9 @@ public class Test : MonoBehaviour
             var randomChoiceHandler = new RandomChoiceHandler();
 
             var gameWatch = System.Diagnostics.Stopwatch.StartNew();
+            //yield return PlaySequence(gameState, randomChoiceHandler, randomChoiceHandler);
             yield return PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler);
+            //yield return PlaySequence(gameState, randomChoiceHandler, mctsChoiceHandler);
             //yield return PlaySequenceStepInput(gameState, mctsChoiceHandler, randomChoiceHandler);
             gameWatch.Stop();
             if(!gameState.TryGetPlayerWithMostScore(out var winner, out _))
@@ -248,7 +256,7 @@ public class Test : MonoBehaviour
             {
                 wins++;
             }            
-            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1)).ToString("P1")}");
+            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1))*100} %");
         }
         Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
     }
