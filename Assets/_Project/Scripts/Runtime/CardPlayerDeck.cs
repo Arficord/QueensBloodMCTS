@@ -43,4 +43,9 @@ public class CardPlayerDeck
     {
         _cards.Remove(card);
     }
+
+    public void Shuffle()
+    {
+        _cards.Shuffle();
+    }
 }

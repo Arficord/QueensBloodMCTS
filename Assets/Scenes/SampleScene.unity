@@ -363,10 +363,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Line_Top
       objectReference: {fileID: 0}
+    - target: {fileID: 1001518722531657289, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (1, 0)
+      objectReference: {fileID: 0}
     - target: {fileID: 1751560374657892824, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 2046118419130591697, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (0, 0)
+      objectReference: {fileID: 0}
     - target: {fileID: 2958910100696950059, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -407,6 +415,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2997627528858949259, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (3, 0)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3355056823668847523, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (2, 0)
+      objectReference: {fileID: 0}
     - target: {fileID: 5362582458476609872, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
@@ -423,6 +439,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 8983270393571128107, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (4, 0)
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -647,10 +667,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Line_Bot
       objectReference: {fileID: 0}
+    - target: {fileID: 1001518722531657289, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (1, 2)
+      objectReference: {fileID: 0}
     - target: {fileID: 1751560374657892824, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 2046118419130591697, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (0, 2)
+      objectReference: {fileID: 0}
     - target: {fileID: 2958910100696950059, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -691,6 +719,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2997627528858949259, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (3, 2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3355056823668847523, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (2, 2)
+      objectReference: {fileID: 0}
     - target: {fileID: 5362582458476609872, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
@@ -707,6 +743,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 8983270393571128107, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (4, 2)
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2104,6 +2144,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 98c1cfc58926f1a4ab42a20171673c11, type: 2}
   oneTestCard: {fileID: 11400000, guid: 29012a488d090214b94712c8b0a5e6d3, type: 2}
   cardDatabase: {fileID: 11400000, guid: a601af4b275700749931512287947f1f, type: 2}
+  testIterations: 2500
+  probabilityCheckMoveIterations: 250
 --- !u!4 &1578618431
 Transform:
   m_ObjectHideFlags: 0
@@ -3200,10 +3242,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Line_Mid
       objectReference: {fileID: 0}
+    - target: {fileID: 1001518722531657289, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (1, 1)
+      objectReference: {fileID: 0}
     - target: {fileID: 1751560374657892824, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 2046118419130591697, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (0, 1)
+      objectReference: {fileID: 0}
     - target: {fileID: 2958910100696950059, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3244,6 +3294,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2997627528858949259, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (3, 1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3355056823668847523, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (2, 1)
+      objectReference: {fileID: 0}
     - target: {fileID: 5362582458476609872, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
       propertyPath: m_Camera
       value: 
@@ -3260,6 +3318,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 330585545}
+    - target: {fileID: 8983270393571128107, guid: fc1ec4cf1bea6684d8d845daa42e3e16, type: 3}
+      propertyPath: m_text
+      value: (4, 1)
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

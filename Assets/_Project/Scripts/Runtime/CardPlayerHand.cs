@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class CardPlayerHand
 {
@@ -31,9 +32,9 @@ public class CardPlayerHand
         _cards.Remove(card);
     }
 
-    public List<GameCommand> GetCardPlayMoves(GameState gameState)
+    public List<GameCommand> GetAllCardPlayMoves(GameState gameState)
     {
-        var playableCards = GetPlayableCards(gameState);
+        var playableCards = GetAllPlayableCards(gameState);
         var moves = new List<GameCommand>();
         for (int i = 0; i < playableCards.Count; i++)
         {
@@ -44,13 +45,48 @@ public class CardPlayerHand
         return moves;
     }
 
-    public List<Card> GetPlayableCards(GameState gameState)
+    public List<Card> GetAllPlayableCards(GameState gameState)
     {
         var playableCards = new List<Card>();
 
         for (int i = 0; i < _cards.Count; i++)
         {
             var card = _cards[i];
+
+            if (card.CanBePlayed(card, gameState))
+            {
+                playableCards.Add(card);
+            }
+        }
+
+        return playableCards;
+    }
+
+    public List<GameCommand> GetUniqueCardPlayMoves(GameState gameState)
+    {
+        var playableCards = GetUniquePlayableCards(gameState);
+        var moves = new List<GameCommand>();
+        for (int i = 0; i < playableCards.Count; i++)
+        {
+            var card = playableCards[i];
+            moves.Add(new GameCommand_PlayCard(card, gameState));
+        }
+
+        return moves;
+    }
+
+    public List<Card> GetUniquePlayableCards(GameState gameState)
+    {
+        var playableCards = new List<Card>();
+
+        for (int i = 0; i < _cards.Count; i++)
+        {
+            var card = _cards[i];
+
+            if(playableCards.Exists(i => i.Data == card.Data))
+            {
+                continue;
+            }
 
             if (card.CanBePlayed(card, gameState))
             {

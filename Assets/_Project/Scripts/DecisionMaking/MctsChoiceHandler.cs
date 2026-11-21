@@ -5,19 +5,25 @@ using UnityEngine;
 
 public class MctsChoiceHandler : IChoiceHandler
 {
-    private const int ProbabilityCheckMoveItterations = 1000;
     private const int MaxLookupMoves = 100;
+    private int _probabilityCheckMoveItterations = 1000;
 
     private ImperfectionHelper _imperfectionHelper;
     private IChoiceHandler _internalChoiceHandler = new RandomChoiceHandler();
 
-    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper)
+    public MctsChoiceHandler(ImperfectionHelper imperfectionHelper, int probabilityCheckMoveItterations = 1000)
     {
         _imperfectionHelper = imperfectionHelper;
+        _probabilityCheckMoveItterations = probabilityCheckMoveItterations;
     }
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
+        if(moves.Count == 1)
+        {
+            return Task.FromResult(moves[0]);
+        }
+
         return GetMostSuccessfulMove(moves, gameState, player);
     }
 
@@ -29,9 +35,15 @@ public class MctsChoiceHandler : IChoiceHandler
         for (int i = 0; i < moves.Count; i++)
         {
             var move = moves[i];
-            var successRate = await GetMoveSuccessProbability(move, gameState, player, ProbabilityCheckMoveItterations);
+            var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
 
-            //Debug.Log($"- {player.Title}: Looking at move {i} with {successRate} rate. {move.GetDebugText()}");
+            Debug.Log($"- {player.Title}: Looking at move {i}/{moves.Count} with {successRate} rate. {move.GetDebugText()}");
+
+            if (successRate >= 1f)
+            {
+                return move;
+            }
+
             if (successRate > bestSuccessRate)
             {
                 bestMove = move;
@@ -39,7 +51,7 @@ public class MctsChoiceHandler : IChoiceHandler
             }
         }
 
-        //Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
+        Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
         return bestMove;
     }
 
@@ -54,6 +66,7 @@ public class MctsChoiceHandler : IChoiceHandler
             var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
+                //If want to imperfection remove comment
                 ImperfectionGameState(gameStageClone, player);
 
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
@@ -81,6 +94,7 @@ public class MctsChoiceHandler : IChoiceHandler
         {
             if (player == gameStatePlayer)
             {
+                gameStatePlayer.Deck.Shuffle();
                 continue;
             }
 
@@ -104,7 +118,7 @@ public class MctsChoiceHandler : IChoiceHandler
             }
 
             var currentPlayer = gameState.TurnPlayer;
-            var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
+            var playableCards = currentPlayer.Hand.GetUniqueCardPlayMoves(gameState);
 
             if (playableCards.Count != 0)
             {

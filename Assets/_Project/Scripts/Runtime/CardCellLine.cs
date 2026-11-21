@@ -25,7 +25,7 @@ public class CardCellLine
             _cells[i] = new CardCell(cells[i], cloneContainer);
         }
 
-        _scoreContainer = new LineScoreContainer(_scoreContainer, cloneContainer);
+        _scoreContainer = new LineScoreContainer(cloneTarget.ScoreContainer, cloneContainer);
     }
 
     public CardCell GetCell(int x)

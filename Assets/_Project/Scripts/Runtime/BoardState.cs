@@ -42,12 +42,12 @@ public class BoardState
         for (int i = 0; i < _lines.Length; i++)
         {
             var line = _lines[i];
-            line.Cells[0].InfluenceContainer.ChangeInfluenceBy(player0, 1);
-            line.Cells[^1].InfluenceContainer.ChangeInfluenceBy(player1, 1);
+            line.Cells[0].InfluenceContainer.SetInfluence(player0, 1);
+            line.Cells[^1].InfluenceContainer.SetInfluence(player1, 1);
         }
     }
 
-    public void ApplyInfluencePattern(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)
+    public void CapureInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y)
     {
         for (int zoneX = 0; zoneX < zone.Width; zoneX++)
         {
@@ -58,13 +58,13 @@ public class BoardState
                     //ApplyInfluenceInPosition(player, zone, zoneX + x, zoneY + y, change);
                     var posX = x + zoneX - zone.Width/2;
                     var posY = y + zoneY - zone.Height/2;
-                    ApplyInfluenceInPosition(player, zone, posX, posY, change);
+                    ProceedCaptureInPosition(player, zone, posX, posY);
                 }
             }
         }
     }
 
-    public void ApplyInfluenceInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y, int change)
+    public void ProceedCaptureInPosition(CardPlayer player, BoardInfluenceZone zone, int x, int y)
     {
         if(y < 0 || y >= _lines.Length)
         {
@@ -78,7 +78,7 @@ public class BoardState
             return;
         }
 
-        line.GetCell(x).InfluenceContainer.ChangeInfluenceBy(player, change);
+        line.GetCell(x).InfluenceContainer.ProceedCapture(player);
     }
 
     public void ChangeScore(CardPlayer owner, int y, int change)
@@ -98,7 +98,7 @@ public class BoardState
         for (int i = 0; i < _lines.Length; i++)
         {
             var line = _lines[i];
-            var scoreContainer = line.ScoreContainer; ;
+            var scoreContainer = line.ScoreContainer;
             if (!scoreContainer.GetPlayerWithMostScore(out var lineWinnerIndex, out int lineScore))
             {
                 continue;
