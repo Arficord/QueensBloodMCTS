@@ -19,6 +19,11 @@ public class MctsChoiceHandler : IChoiceHandler
 
     public Task<GameCommand> SelectMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
+        if(moves.Count == 1)
+        {
+            return Task.FromResult(moves[0]);
+        }
+
         return GetMostSuccessfulMove(moves, gameState, player);
     }
 
@@ -33,6 +38,12 @@ public class MctsChoiceHandler : IChoiceHandler
             var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
 
             Debug.Log($"- {player.Title}: Looking at move {i}/{moves.Count} with {successRate} rate. {move.GetDebugText()}");
+
+            if (successRate >= 1f)
+            {
+                return move;
+            }
+
             if (successRate > bestSuccessRate)
             {
                 bestMove = move;
@@ -56,7 +67,7 @@ public class MctsChoiceHandler : IChoiceHandler
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
                 //If want to imperfection remove comment
-                //ImperfectionGameState(gameStageClone, player);
+                ImperfectionGameState(gameStageClone, player);
 
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
                 var playerClone = cloneContainer.GetCloneForOriginal(player);
@@ -83,6 +94,7 @@ public class MctsChoiceHandler : IChoiceHandler
         {
             if (player == gameStatePlayer)
             {
+                gameStatePlayer.Deck.Shuffle();
                 continue;
             }
 
@@ -106,7 +118,7 @@ public class MctsChoiceHandler : IChoiceHandler
             }
 
             var currentPlayer = gameState.TurnPlayer;
-            var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
+            var playableCards = currentPlayer.Hand.GetUniqueCardPlayMoves(gameState);
 
             if (playableCards.Count != 0)
             {

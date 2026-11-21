@@ -172,7 +172,7 @@ public class Test : MonoBehaviour
 
             var currentPlayer = gameState.TurnPlayer;
             var handler = gameState.TurnPlayerIndex == 0 ? choiceHandlerPlayer0 : choiceHandlerPlayer1;
-            var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
+            var playableCards = currentPlayer.Hand.GetUniqueCardPlayMoves(gameState);
 
             if (playableCards.Count != 0)
             {
@@ -244,8 +244,8 @@ public class Test : MonoBehaviour
 
             var gameWatch = System.Diagnostics.Stopwatch.StartNew();
             //yield return PlaySequence(gameState, randomChoiceHandler, randomChoiceHandler);
-            yield return PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler);
-            //yield return PlaySequence(gameState, randomChoiceHandler, mctsChoiceHandler);
+            //yield return PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler);
+            yield return PlaySequence(gameState, randomChoiceHandler, mctsChoiceHandler);
             //yield return PlaySequenceStepInput(gameState, mctsChoiceHandler, randomChoiceHandler);
             gameWatch.Stop();
             if(!gameState.TryGetPlayerWithMostScore(out var winner, out _))
@@ -270,7 +270,7 @@ public class Test : MonoBehaviour
 
             var currentPlayer = gameState.TurnPlayer;
             var handler = gameState.TurnPlayerIndex == 0 ? choiceHandlerPlayer0 : choiceHandlerPlayer1;
-            var playableCards = currentPlayer.Hand.GetCardPlayMoves(gameState);
+            var playableCards = currentPlayer.Hand.GetUniqueCardPlayMoves(gameState);
 
             if (playableCards.Count != 0)
             {
