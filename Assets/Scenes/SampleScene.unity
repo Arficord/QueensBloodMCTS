@@ -2144,6 +2144,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 98c1cfc58926f1a4ab42a20171673c11, type: 2}
   oneTestCard: {fileID: 11400000, guid: 29012a488d090214b94712c8b0a5e6d3, type: 2}
   cardDatabase: {fileID: 11400000, guid: a601af4b275700749931512287947f1f, type: 2}
+  imperfectionateCardDatabase: {fileID: 11400000, guid: 9eb1c519e762d7840aa0883d3d858c44, type: 2}
   testIterations: 2500
   probabilityCheckMoveIterations: 250
 --- !u!4 &1578618431

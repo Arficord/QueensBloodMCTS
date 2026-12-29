@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public class GameState
 {
@@ -114,4 +115,71 @@ public class GameState
         return true;
     }
 
+    public int GetInternalHash()
+    {
+        var hash = new HashCode();
+
+        // Game State
+        hash.Add(_gameEnded);
+        hash.Add(_turnPlayerIndex);
+
+        // Board State
+        for (int y = 0; y < _boardState.Lines.Length; y++)
+        {
+            var line = _boardState.Lines[y];
+
+            hash.Add(y);
+            hash.Add(line.Cells.Length);
+
+            for (int x = 0; x < line.Cells.Length; x++)
+            {
+                var cell = line.Cells[x];
+                var influence = cell.InfluenceContainer;
+
+                hash.Add(x);
+                hash.Add(y);
+
+                hash.Add(influence.CurrentInfluence);
+                hash.Add(influence.LeaderPlayerIndex);
+
+                var card = cell.Card;
+                if(card != null)
+                {
+                    hash.Add(card.Data);
+                }
+            }
+        }
+
+        // Players State
+        for (int p = 0; p < _players.Count; p++)
+        {
+            var player = _players[p];
+
+            hash.Add(p);
+
+            // Deck
+            var deckCards = player.Deck.Cards;
+
+            hash.Add(deckCards.Count);
+
+            for (int i = 0; i < deckCards.Count; i++)
+            {
+                hash.Add(i);
+                hash.Add(deckCards[i].Data);
+            }
+
+            // Hand
+            var handCards = player.Hand.Cards;
+
+            hash.Add(handCards.Count);
+
+            for (int i = 0; i < handCards.Count; i++)
+            {
+                hash.Add(i);
+                hash.Add(handCards[i].Data);
+            }
+        }
+
+        return hash.ToHashCode();
+    }
 }

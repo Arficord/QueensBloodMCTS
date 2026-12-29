@@ -10,6 +10,11 @@ public class ImperfectionHelper
         _cardDatabase = cardDatabase;
     }
 
+    public ImperfectionHelper(ImperfectionHelper imperfectionHelper)
+        :this(imperfectionHelper._cardDatabase)
+    {
+    }
+
     public void ImperfectionatePlayer(CardPlayer gameStatePlayer, float probability = 1f)
     {
         ImperfectionateHand(gameStatePlayer, probability);
@@ -23,7 +28,8 @@ public class ImperfectionHelper
         {
             if (_random.NextDouble() < probability)
             {
-                hand[i] = new Card(_cardDatabase.GetRandomCard(_random), gameStatePlayer);
+                var newCard = new Card(_cardDatabase.GetRandomCard(_random), gameStatePlayer);
+                hand[i] = newCard;
             }
         }
     }
@@ -33,10 +39,20 @@ public class ImperfectionHelper
         var deck = gameStatePlayer.Deck.Cards;
         for (int i = 0; i < deck.Count; i++)
         {
-            if (_random.NextDouble() < probability)
+            var roll = _random.NextDouble();
+            if (roll < probability)
             {
                 deck[i] = new Card(_cardDatabase.GetRandomCard(_random), gameStatePlayer);
             }
+        }
+    }
+
+    public void RandomizeDeckOrder(CardPlayerDeck deck, float probability = 1f)
+    {
+        var roll = _random.NextDouble();
+        if (roll < probability)
+        {
+            deck.Shuffle();
         }
     }
 }
