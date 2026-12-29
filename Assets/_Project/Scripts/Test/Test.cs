@@ -10,6 +10,7 @@ public class Test : MonoBehaviour
     [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
     [SerializeField] private CardData oneTestCard;
     [SerializeField] private CardDatabase cardDatabase;
+    [SerializeField] private CardDatabase imperfectionateCardDatabase;
     [SerializeField] private int testIterations = 500;
     [SerializeField] private int probabilityCheckMoveIterations = 1000;
 
@@ -216,7 +217,7 @@ public class Test : MonoBehaviour
         var wins = 0;
         var draws = 0;
 
-        var imperfectionHelper = new ImperfectionHelper(cardDatabase);
+        var imperfectionHelper = new ImperfectionHelper(imperfectionateCardDatabase);
 
         for (int i = 0; i < testIterations; i++)
         {
@@ -256,7 +257,7 @@ public class Test : MonoBehaviour
             {
                 wins++;
             }            
-            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1))*100} %");
+            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1))*100}% ||| {((float)(i - wins - draws + 1) / (i + 1)) * 100}%");
         }
         Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
     }
@@ -274,13 +275,11 @@ public class Test : MonoBehaviour
 
             if (playableCards.Count != 0)
             {
-                var moveWatch = System.Diagnostics.Stopwatch.StartNew();
                 var moveSelectionTask = handler.SelectMove(playableCards, gameState, currentPlayer);
 
                 yield return new WaitUntil(() => moveSelectionTask.IsCompleted);
-                moveWatch.Stop();
                 var moveToPlay = moveSelectionTask.Result;
-                Debug.Log($"{currentPlayer.Title}: execution {moveWatch.ElapsedMilliseconds * 0.001} - {moveToPlay.GetDebugText()}");
+                //Debug.Log($"{currentPlayer.Title}: execution {moveWatch.ElapsedMilliseconds * 0.001}");
                 var executeTask = moveToPlay.Execute(handler);
                 yield return new WaitUntil(() => executeTask.IsCompleted);
             }

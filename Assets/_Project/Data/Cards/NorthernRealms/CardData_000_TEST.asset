@@ -24,7 +24,7 @@ MonoBehaviour:
       type: {class: CardLogic_Unit, ns: , asm: Assembly-CSharp}
       data:
         requiredOccupation: 1
-        power: 999
+        power: 1
         occupationZone:
           width: 5
           height: 5

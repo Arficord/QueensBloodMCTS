@@ -24,20 +24,22 @@ public class MctsChoiceHandler : IChoiceHandler
             return Task.FromResult(moves[0]);
         }
 
-        return GetMostSuccessfulMove(moves, gameState, player);
+        //return GetMostSuccessfulMoveWithBestMovePenalty(moves, gameState, player, 0.8);
+        return GetMostSuccessfulMoveClamped(moves, gameState, player, -1f);
+        //return GetMostSuccessfulMove(moves, gameState, player);
     }
 
     private async Task<GameCommand> GetMostSuccessfulMove(List<GameCommand> moves, GameState gameState, CardPlayer player)
     {
+        var count = moves.Count;
+
         GameCommand bestMove = null;
         var bestSuccessRate = float.NegativeInfinity;
 
-        for (int i = 0; i < moves.Count; i++)
+        for (int i = 0; i < count; i++)
         {
             var move = moves[i];
             var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
-
-            Debug.Log($"- {player.Title}: Looking at move {i}/{moves.Count} with {successRate} rate. {move.GetDebugText()}");
 
             if (successRate >= 1f)
             {
@@ -51,8 +53,73 @@ public class MctsChoiceHandler : IChoiceHandler
             }
         }
 
-        Debug.Log($"{player.Title}: Best move is {moves.IndexOf(bestMove)} with {bestSuccessRate} rate. {bestMove.GetDebugText()}");
         return bestMove;
+    }
+
+    private async Task<GameCommand> GetMostSuccessfulMoveClamped(List<GameCommand> moves, GameState gameState, CardPlayer player, float clampValue)
+    {
+        var count = moves.Count;
+
+        GameCommand bestMove = null;
+        var bestSuccessRate = float.NegativeInfinity;
+
+        var startIndex = UnityEngine.Random.Range(0, count);
+        for (int i = 0; i < count; i++)
+        {
+            var index = (startIndex + i) % count;
+            var move = moves[index];
+            var successRate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
+
+            if (successRate >= clampValue)
+            {
+                return move;
+            }
+
+            if (successRate > bestSuccessRate)
+            {
+                bestMove = move;
+                bestSuccessRate = successRate;
+            }
+        }
+
+        return bestMove;
+    }
+
+
+    private async Task<GameCommand> GetMostSuccessfulMoveWithBestMovePenalty(List<GameCommand> moves, GameState gameState, CardPlayer player, float penalty)
+    {
+        var count = moves.Count;
+        if (count == 0) return null;
+        if (count == 1) return moves[0];
+
+        GameCommand bestMove = null;
+        GameCommand secondMove = null;
+
+        var bestRate = float.NegativeInfinity;
+        var secondRate = float.NegativeInfinity;
+
+        for (int i = 0; i < count; i++)
+        {
+            var move = moves[i];
+            float rate = await GetMoveSuccessProbability(move, gameState, player, _probabilityCheckMoveItterations);
+
+            if (rate > bestRate)
+            {
+                secondMove = bestMove;
+                secondRate = bestRate;
+                bestMove = move;
+                bestRate = rate;
+            }
+            else if (rate > secondRate)
+            {
+                secondMove = move;
+                secondRate = rate;
+
+                if (secondRate >= 1f) return secondMove;
+            }
+        }
+
+        return bestRate * penalty >= secondRate ? bestMove : secondMove;
     }
 
     private async Task<float> GetMoveSuccessProbability(GameCommand move, GameState gameState, CardPlayer player, int iterations)
@@ -66,8 +133,9 @@ public class MctsChoiceHandler : IChoiceHandler
             var result = Parallel.For<float>(0, iterations, options, () => 0f, (i, state, localSum) =>
             {
                 var gameStageClone = new GameState(gameState, out var cloneContainer);
+
                 //If want to imperfection remove comment
-                ImperfectionGameState(gameStageClone, player);
+                //ImperfectionGameState(_imperfectionHelper, gameStageClone, player);
 
                 var moveClone = move.CloneForState(gameStageClone, cloneContainer);
                 var playerClone = cloneContainer.GetCloneForOriginal(player);
@@ -88,17 +156,19 @@ public class MctsChoiceHandler : IChoiceHandler
         });
     }
 
-    private void ImperfectionGameState(GameState gameStageClone, CardPlayer player)
+    private void ImperfectionGameState(ImperfectionHelper imperfectionHelperBase, GameState gameStageClone, CardPlayer player)
     {
+        var imperfectionHelper = new ImperfectionHelper(imperfectionHelperBase);
+        var probability = 1f - 0.5f;
         foreach (var gameStatePlayer in gameStageClone.Players)
         {
             if (player == gameStatePlayer)
             {
-                gameStatePlayer.Deck.Shuffle();
+                imperfectionHelper.RandomizeDeckOrder(gameStatePlayer.Deck, probability);
                 continue;
             }
 
-            _imperfectionHelper.ImperfectionatePlayer(gameStatePlayer);
+            imperfectionHelper.ImperfectionatePlayer(gameStatePlayer, probability);
         }
     }
 
