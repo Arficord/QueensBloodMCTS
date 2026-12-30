@@ -6,9 +6,7 @@ using UnityEngine.InputSystem;
 public class Test : MonoBehaviour
 {
     [SerializeField] private GameVisual gameVisual;
-    [SerializeField] private CardData specificTestCard;
     [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
-    [SerializeField] private CardData oneTestCard;
     [SerializeField] private CardDatabase cardDatabase;
     [SerializeField] private CardDatabase imperfectionateCardDatabase;
     [SerializeField] private int testIterations = 500;
@@ -21,53 +19,7 @@ public class Test : MonoBehaviour
     private void Awake()
     {
         Application.runInBackground = true;
-        //PrepareTestBoardState();
         _playCoroutine = StartCoroutine(PlayMultipleGames());
-    }
-
-    private void PrepareTestBoardState()
-    {
-        var players = new List<CardPlayer>();
-        var player0 = new CardPlayer("Player 0", Color.blue, false, 0);
-        players.Add(player0);
-        var player1 = new CardPlayer("Player 1", Color.red, true, 1);
-        players.Add(player1);
-
-        var boardState = new BoardState(3, 5);
-        boardState.SetDefaultInfluences(player0, player1);
-        var gameState = new GameState(boardState, players);
-
-        var deck = testDecks[0];
-        var card_securityOfficer = deck.Cards[0];
-        var card_jUnitWeeper = deck.Cards[2];
-        var card_queenBee = deck.Cards[4];
-        var card_levrikon = deck.Cards[6];
-        var card_grasslandsWolf = deck.Cards[8];
-        var card_mu = deck.Cards[10];
-        var card_elphandunk = deck.Cards[12];
-        var card_magicPot = deck.Cards[14];
-
-        //00:29
-        PlaceTestCard(card_queenBee, player0, gameState, 0, 0);
-        PlaceTestCard(card_securityOfficer, player1, gameState, 4, 1);
-
-        PlaceTestCard(card_queenBee, player0, gameState, 0, 1);
-        PlaceTestCard(card_securityOfficer, player1, gameState, 4, 2);
-
-        PlaceTestCard(card_securityOfficer, player0, gameState, 1, 1);
-        PlaceTestCard(card_levrikon, player1, gameState, 3, 1);
-
-        PlaceTestCard(card_securityOfficer, player0, gameState, 1, 1);
-        PlaceTestCard(card_levrikon, player1, gameState, 3, 1);
-
-        PlaceTestCard(card_levrikon, player0, gameState, 1, 2);
-        PlaceTestCard(card_levrikon, player1, gameState, 2, 1);
-
-        //
-        PlaceTestCard(card_grasslandsWolf, player0, gameState, 1, 0);
-        PlaceTestCard(card_grasslandsWolf, player1, gameState, 3, 0);
-
-        gameVisual.Display(gameState);
     }
 
     private void PlaceTestCard(CardData cardData, CardPlayer player, GameState gameState, int x, int y)
@@ -213,7 +165,7 @@ public class Test : MonoBehaviour
 
     private IEnumerator PlayMultipleGames()
     {
-        var fullExecution = System.Diagnostics.Stopwatch.StartNew();
+        var fullExecutionStopwatch = System.Diagnostics.Stopwatch.StartNew();
         var wins = 0;
         var draws = 0;
 
@@ -229,7 +181,7 @@ public class Test : MonoBehaviour
             var player1 = new CardPlayer("Player 1", Color.red, true, 1);
             players.Add(player1);
 
-            PopulateDeck(player0, player1, testDecks[0]);
+            PopulateDeck(player0, player1, testDecks[Random.Range(0, testDecks.Count)]);
             //PopulateDeck(player0);
             //PopulateDeck(player1);
 
@@ -243,12 +195,11 @@ public class Test : MonoBehaviour
             var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper, probabilityCheckMoveIterations);
             var randomChoiceHandler = new RandomChoiceHandler();
 
-            var gameWatch = System.Diagnostics.Stopwatch.StartNew();
             //yield return PlaySequence(gameState, randomChoiceHandler, randomChoiceHandler);
             //yield return PlaySequence(gameState, mctsChoiceHandler, randomChoiceHandler);
             yield return PlaySequence(gameState, randomChoiceHandler, mctsChoiceHandler);
             //yield return PlaySequenceStepInput(gameState, mctsChoiceHandler, randomChoiceHandler);
-            gameWatch.Stop();
+
             if(!gameState.TryGetPlayerWithMostScore(out var winner, out _))
             {
                 draws++;
@@ -257,9 +208,9 @@ public class Test : MonoBehaviour
             {
                 wins++;
             }            
-            Debug.Log($"Game [{i}]: execution {gameWatch.ElapsedMilliseconds * 0.001f} ||| w:{wins} d:{draws} l:{i - wins - draws + 1} | {((float)wins/(i+1))*100}% ||| {((float)(i - wins - draws + 1) / (i + 1)) * 100}%");
+            Debug.Log($"Game [{i}]: First player wins: {wins} draws: {draws} loses: {i - wins - draws + 1} | win rate: {((float)wins/(i+1))*100}% loss rate: {((float)(i - wins - draws + 1) / (i + 1)) * 100}%");
         }
-        Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecution.ElapsedMilliseconds * 0.001f}");
+        Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecutionStopwatch.ElapsedMilliseconds * 0.001f}");
     }
 
 
@@ -298,6 +249,5 @@ public class Test : MonoBehaviour
                 break;
             }
         }
-        Debug.Log("Ended");
     }
 }
