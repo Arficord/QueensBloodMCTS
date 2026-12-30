@@ -9,8 +9,8 @@ public class Test : MonoBehaviour
     [SerializeField] private List<DeckData> testDecks = new List<DeckData>();
     [SerializeField] private CardDatabase cardDatabase;
     [SerializeField] private CardDatabase imperfectionateCardDatabase;
-    [SerializeField] private int testIterations = 500;
-    [SerializeField] private int probabilityCheckMoveIterations = 1000;
+    [SerializeField] private int testIterations = 2500;
+    [SerializeField] private int mctsIterations = 250;
 
     private const int DECK_SIZE = 15;
     private const int HAND_SIZE = 5;
@@ -192,7 +192,7 @@ public class Test : MonoBehaviour
             gameState.onGameEnded += OnGameEnded;
             gameVisual.Display(gameState);
 
-            var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper, probabilityCheckMoveIterations);
+            var mctsChoiceHandler = new MctsChoiceHandler(imperfectionHelper, mctsIterations);
             var randomChoiceHandler = new RandomChoiceHandler();
 
             //yield return PlaySequence(gameState, randomChoiceHandler, randomChoiceHandler);
@@ -210,7 +210,7 @@ public class Test : MonoBehaviour
             }            
             Debug.Log($"Game [{i}]: First player wins: {wins} draws: {draws} loses: {i - wins - draws + 1} | win rate: {((float)wins/(i+1))*100}% loss rate: {((float)(i - wins - draws + 1) / (i + 1)) * 100}%");
         }
-        Debug.Log($"P:[{probabilityCheckMoveIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecutionStopwatch.ElapsedMilliseconds * 0.001f}");
+        Debug.Log($"P:[{mctsIterations}] Full exection of [{wins}/{testIterations}] ({(((float)wins)/ testIterations).ToString("P1")}) [{draws}]: takes {fullExecutionStopwatch.ElapsedMilliseconds * 0.001f}");
     }
 
 
